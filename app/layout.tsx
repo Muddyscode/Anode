@@ -17,9 +17,14 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Anode",
-  description: "AI inspection copilot for corrosion. Screening only; requires inspector sign-off.",
+  title: { default: "Anode: corrosion inspection copilot", template: "%s | Anode" },
+  description:
+    "Photograph corroded coated steel. Anode outlines the rust, grades it on ISO 4628-3, ranks the likely mechanisms and drafts a report for an inspector to sign. Screening only.",
+  icons: { icon: "/icon.svg" },
 };
+
+/** Applies the saved theme before first paint, so there is no flash. */
+const THEME_SCRIPT = `try{var t=localStorage.getItem("anode-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -29,6 +34,9 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>{children}</body>
     </html>
   );

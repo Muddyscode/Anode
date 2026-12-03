@@ -13,7 +13,7 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
 const VARIANT: Record<ButtonVariant, string> = {
   // One per screen: the next step.
   primary: "border-0 bg-cobalt text-on-cobalt",
-  secondary: "border-[1.5px] border-line-strong bg-transparent text-ink font-medium",
+  secondary: "border-[1.5px] border-line-strong bg-transparent text-ink font-medium hover:border-ink",
   // Only for sending a finding to a human inspector.
   escalate: "border-[1.5px] border-sev-4 bg-transparent text-danger-text",
 };

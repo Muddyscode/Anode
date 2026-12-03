@@ -84,22 +84,32 @@ Built one stage at a time, each approved before the next begins.
 | 3 | API contracts ([`docs/api.md`](docs/api.md)) | Done |
 | 4 | Design system ([`docs/design-system.md`](docs/design-system.md), `/design`) | Done |
 | 5 | Grading engine ([`docs/grading.md`](docs/grading.md)) | Done |
-| 6 | Measurement model ([`model/`](model), [`docs/evaluation.md`](docs/evaluation.md)) | 6a in review; 6b waits for the gold set |
-| 7 | Inspection flow | Not started |
-| 8 | Explain step | Not started |
-| 9 | Sign-off and report | Not started |
-| 10 | Ship | Not started |
+| 6 | Measurement model ([`model/`](model), [`docs/evaluation.md`](docs/evaluation.md)) | 6a done; 6b waits for the gold set |
+| 7 | Inspection flow (`/capture`, `/assets`, `/inspections`) | Done |
+| 8 | Explain step (`/api/explain`, [`lib/explain`](lib/explain)) | Done |
+| 9 | Sign-off and report (`/reports`, [`lib/pdf`](lib/pdf)) | Done |
+| 10 | Ship (Vercel) | Done |
+
+### What runs today
+
+The app works end to end in the browser, free:
+
+- **Measure:** an in-browser colour baseline (`anode-colour-baseline` 0.1, [`lib/vision`](lib/vision)) outlines rust and measures percent of area rusted. On the three labelled sample photos it lands within 0.15 points of the true area and on the same Ri grade. The trained U-Net in `model/` replaces it once the gold set exists.
+- **Grade:** the Stage 5 rules engine, unchanged.
+- **Explain:** Claude (`claude-opus-5-5`) when `ANTHROPIC_API_KEY` is set on the server; otherwise a rule-based draft from the same fixed library, labelled as such on every finding.
+- **Store:** everything stays on the device (IndexedDB): assets, points, photos, findings, reviews, escalations, reports and the audit log. The Supabase schema in `supabase/` is the same model for when accounts arrive.
+- **Report:** a PDF built in the browser with the brand fonts, signed by the inspector, with its SHA-256 shown in the app. Signed reports are never edited; they are voided with a reason and reissued (D7).
 
 ## Stack
 
 | Layer | Choice |
 |---|---|
 | Web app | Next.js + TypeScript on Vercel, phone-first |
-| Data, auth, photos | Supabase: Postgres, Auth, Storage, row-level security |
+| Data, auth, photos | On-device IndexedDB today; Supabase (Postgres, Auth, Storage, RLS) schema ready for accounts |
 | UI | Tailwind CSS 4 with the Galvanic Steel tokens; motion in CSS |
 | Explain step and report text | Claude API |
 | Measurement model | Segmentation model trained in Google Colab, served as a small Python API |
-| Reports | Server-generated PDF |
+| Reports | PDF built in the browser (pdf-lib), SHA-256 recorded on signing |
 | Tests | Vitest (grading rules and logic), Playwright (main flows) |
 
 ## Develop
@@ -108,7 +118,7 @@ Needs Node 22.
 
 ```sh
 npm ci
-npm run dev            # http://localhost:3000/design
+npm run dev            # http://localhost:3000
 npm run check          # lint, typecheck, unit tests
 npm run build && npm run e2e   # browser tests (Playwright, axe)
 scripts/db-test.sh     # database tests (Postgres 16 + pgTAP)

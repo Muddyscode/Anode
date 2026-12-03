@@ -87,3 +87,13 @@ Merged through #6.
   Hugging Face Space (CPU). Training data: only datasets under CC BY 4.0 or more permissive, with
   attribution in `model/ATTRIBUTION.md`.
 
+
+## Stages 7 to 10 (3 December 2026)
+
+Michael asked to finish the project and ship it to Vercel, keeping the brand, with no paid services except the AI.
+
+- **D14. Local-first storage.** With no paid Supabase project, the app stores everything in the browser (IndexedDB) and the same rules run as tested pure functions (`lib/store/model.ts`). The Supabase schema stays the target for accounts and sync (Phase 4).
+- **D15. Colour baseline until the U-Net is trained.** Measurement runs in the browser with a transparent colour rule (`lib/vision`), named `anode-colour-baseline` 0.1 on every finding and report. Checked against labelled sample photos in unit tests. It will over-read red-brown paint and staining; the staining question and the review step exist for that.
+- **D16. Claude is optional at runtime.** `/api/explain` uses `claude-opus-5-5` with structured output when `ANTHROPIC_API_KEY` is set, validated by `ExplainOutput` and `checkExplainOutput`. Without a key, or on any failure, the finding carries a rule-based draft from the same library and says so.
+- **D17. Reviewer identity.** A review, acknowledgement or signature needs the inspector's name and qualification first; Anode asks once and keeps it on the device.
+- **D18. Unslop pass (Michael's brief).** No eyebrow labels above titles; hero title 72 px maximum, centred; page prose 18 px; two font families (Space Grotesk, JetBrains Mono); tighter tracking as type grows; buttons lift on hover; edge-to-edge photography; a draggable sample carousel; a light and dark theme toggle; a preloader under one second.
