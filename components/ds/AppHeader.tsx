@@ -3,7 +3,7 @@
 import { AnodeMark } from "./AnodeMark";
 import { Button } from "./Button";
 
-export type Section = "assets" | "inspections" | "reports";
+export type Section = "assets" | "inspections" | "reports" | "tools";
 
 export interface AppHeaderProps {
   /** Breadcrumb levels, parent first: ["Tank T-04", "Point 3"]. The last is the current level. */
@@ -25,6 +25,7 @@ const NAV: { key: Section; label: string; href: string }[] = [
   { key: "assets", label: "Assets", href: "/assets" },
   { key: "inspections", label: "Inspections", href: "/inspections" },
   { key: "reports", label: "Reports", href: "/reports" },
+  { key: "tools", label: "Tools", href: "/tools" },
 ];
 
 function AccountPlate({ initials, onAccount }: { initials: string; onAccount?: (() => void) | undefined }) {
@@ -101,7 +102,7 @@ export function AppHeader({ breadcrumb, saveStatus, initials, current, homeHref 
         <Button onClick={onNewInspection}>New inspection</Button>
       </nav>
 
-      <span className="shrink-0 font-mono text-[11px] tracking-[0.08em] text-muted" role="status">
+      <span key={saveStatus} className="ds-flash shrink-0 font-mono text-[11px] tracking-[0.08em] text-muted" role="status">
         {saveStatus}
       </span>
       <AccountPlate initials={initials} onAccount={onAccount} />

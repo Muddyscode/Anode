@@ -47,13 +47,13 @@ export default function Inspections() {
           {open.length > 0 && (
             <section aria-labelledby="open" className="flex flex-col gap-2">
               <Rule id="open">Needs you</Rule>
-              <ul className="m-0 list-none p-0">{open.map(row)}</ul>
+              <ul className="ds-stagger m-0 list-none p-0">{open.map(row)}</ul>
             </section>
           )}
           {rest.length > 0 && (
             <section aria-labelledby="done" className="flex flex-col gap-2">
               <Rule id="done">Reviewed</Rule>
-              <ul className="m-0 list-none p-0">{rest.map(row)}</ul>
+              <ul className="ds-stagger m-0 list-none p-0">{rest.map(row)}</ul>
             </section>
           )}
         </>

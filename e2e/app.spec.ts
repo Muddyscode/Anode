@@ -148,7 +148,7 @@ test("sample data to a signed, verifiable PDF, then void and reissue", async ({ 
 for (const theme of ["light", "dark"] as const) {
   test(`${theme} theme: settings and empty screens pass axe`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: theme });
-    for (const path of ["/", "/assets", "/inspections", "/reports", "/settings", "/capture"]) {
+    for (const path of ["/", "/assets", "/inspections", "/reports", "/settings", "/capture", "/tools", "/tools/rust-grade", "/tools/remaining-life", "/tools/galvanic", "/methods"]) {
       await page.goto(path);
       await axe(page);
     }

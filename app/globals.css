@@ -153,3 +153,174 @@
   .ds-preloader { display: none; }
   .ds-rise { animation: none; }
 }
+
+/* Scroll reveal: content below the fold rises in as it enters (components/landing/Reveal). */
+.ds-reveal[data-armed] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 700ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+.ds-reveal[data-armed][data-in] {
+  opacity: 1;
+  transform: none;
+}
+/* Letters of the footer wordmark rise one after another. */
+.ds-letters[data-armed] > span {
+  display: inline-block;
+  transform: translateY(60%);
+  opacity: 0;
+  transition:
+    transform 1000ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 600ms ease-out;
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.ds-letters[data-armed][data-in] > span {
+  transform: none;
+  opacity: 1;
+}
+/* A current runs along a line: the measuring pulse, reused in the footer. */
+@keyframes ds-current {
+  from { transform: translateX(-30vw); }
+  to { transform: translateX(130vw); }
+}
+.ds-current {
+  animation: ds-current 4.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+/* Page enter in the app: a short rise, so moving between screens feels continuous. */
+@keyframes ds-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.ds-enter {
+  animation: ds-enter 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.ds-stagger > * {
+  animation: ds-enter 480ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.ds-stagger > *:nth-child(2) { animation-delay: 50ms; }
+.ds-stagger > *:nth-child(3) { animation-delay: 100ms; }
+.ds-stagger > *:nth-child(4) { animation-delay: 150ms; }
+.ds-stagger > *:nth-child(5) { animation-delay: 200ms; }
+.ds-stagger > *:nth-child(n + 6) { animation-delay: 250ms; }
+/* Cards lift a little under the pointer. */
+.ds-lift {
+  transition:
+    transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 200ms ease-out;
+}
+@media (hover: hover) {
+  .ds-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--ink) 50%, transparent);
+    border-color: var(--line-strong);
+  }
+}
+/* Save status blinks once when it changes. */
+@keyframes ds-flash {
+  0% { color: var(--ink); }
+  100% { color: var(--muted); }
+}
+.ds-flash {
+  animation: ds-flash 900ms ease-out both;
+}
+/* Scroll-driven: the hero photo settles from a slight zoom, and a progress rule tracks the page. */
+@supports (animation-timeline: view()) {
+  @keyframes ds-settle {
+    from { transform: scale(1.14); }
+    to { transform: scale(1); }
+  }
+  .ds-settle {
+    animation: ds-settle linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 55%;
+  }
+  @keyframes ds-progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  .ds-progress {
+    transform-origin: left;
+    animation: ds-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-reveal[data-armed],
+  .ds-letters[data-armed] > span {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .ds-current,
+  .ds-enter,
+  .ds-stagger > *,
+  .ds-flash,
+  .ds-settle,
+  .ds-progress {
+    animation: none;
+  }
+  .ds-lift,
+  .ds-lift:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Links draw an underline from the left on hover. */
+.ds-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+header nav .ds-underline::after { left: 12px; right: 12px; bottom: 4px; }
+@media (hover: hover) {
+  .ds-underline:hover::after { transform: scaleX(1); transform-origin: left; }
+}
+.ds-underline[aria-current="page"]::after { transform: scaleX(1); }
+@keyframes ds-ping {
+  0% { transform: scale(1); opacity: 0.7; }
+  80%, 100% { transform: scale(3); opacity: 0; }
+}
+.ds-ping { animation: ds-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .ds-ping { animation: none; opacity: 0; }
+  .ds-underline::after { transition: none; }
+}
+
+/* Live readouts: the gauge needle springs to each new reading instead of jumping. */
+.ds-live .ds-needle {
+  transition: transform 700ms cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-live .ds-needle { transition: none; }
+}
+
+/* Tool card art: the cobalt rate line redraws on hover. */
+.ds-tool-line {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+}
+@media (hover: hover) {
+  .group:hover .ds-tool-line { animation: ds-tool-line 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+}
+@keyframes ds-tool-line {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .group:hover .ds-tool-line { animation: none; }
+}
+@media (hover: hover) {
+  .ds-lift:hover .ds-arrow { transform: translateX(4px); }
+}
