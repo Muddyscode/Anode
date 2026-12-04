@@ -16,7 +16,7 @@ export default defineConfig({
   webServer: {
     // Run `npm run build` first.
     command: `npx next start -p ${PORT}`,
-    url: `http://localhost:${PORT}/design`,
+    url: `http://localhost:${PORT}/`,
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,
   },

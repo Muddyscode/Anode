@@ -20,10 +20,10 @@ export default function Reports() {
           A report gathers reviewed findings into one PDF that you sign. Once signed it never changes; if something is wrong you void it with a reason and reissue.
         </p>
       ) : (
-        <ul className="m-0 grid list-none gap-3 p-0">
+        <ul className="ds-stagger m-0 grid list-none gap-3 p-0">
           {reports.map((r) => (
             <li key={r.id}>
-              <Link href={`/reports/${r.id}`} className="flex items-center gap-5 rounded-md border border-line bg-surface p-5 text-ink no-underline transition-colors hover:border-line-strong">
+              <Link href={`/reports/${r.id}`} className="ds-lift flex items-center gap-5 rounded-md border border-line bg-surface p-5 text-ink no-underline">
                 <span className="font-mono text-readout text-muted">{r.number}</span>
                 <span className="flex min-w-0 flex-1 flex-col gap-1">
                   <span className={`text-[17px] leading-[22px] font-semibold ${r.status === "void" ? "text-muted line-through" : "text-ink"}`}>{r.title}</span>

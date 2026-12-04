@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 import { AppHeader, BottomBar } from "@/components/ds";
 import { useStore } from "@/lib/store/StoreProvider";
@@ -22,6 +22,7 @@ export function Shell({
   children: ReactNode;
 }) {
   const router = useRouter();
+  const pathname = usePathname();
   const { state, saveStatus, ready } = useStore();
   const bottom = current === "inspections" ? "assets" : current;
   return (
@@ -39,7 +40,13 @@ export function Shell({
         />
       </div>
       <main className="mx-auto flex w-full max-w-[1120px] flex-1 flex-col gap-8 px-4 pt-6 pb-32 md:px-12 md:pt-10 md:pb-16">
-        {ready ? children : <p className="m-0 font-mono text-label text-muted uppercase">Opening the inspection log</p>}
+        {ready ? (
+          <div key={pathname} className="ds-enter flex flex-1 flex-col gap-8">
+            {children}
+          </div>
+        ) : (
+          <p className="m-0 font-mono text-label text-muted uppercase">Opening the inspection log</p>
+        )}
       </main>
       <div className="fixed inset-x-0 bottom-0 z-20">
         <BottomBar {...(bottom ? { current: bottom } : {})} reportsCount={waitingForSignoff(state)} />

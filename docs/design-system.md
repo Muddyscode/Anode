@@ -14,8 +14,8 @@ and component guidelines). This repository implements it; it does not redesign i
 | `app/tokens.css` | Generated: CSS variables for light and dark, and the Tailwind theme |
 | `app/globals.css` | Brushed grain, the four motions and their reduced-motion fallbacks |
 | `components/ds/` | The seven components: `AppHeader`, `BottomBar`, `Button`, `Nameplate`, `PhotoFrame`, `SeverityGauge`, `SeverityMarker` |
-| `design/color.ts` | Contrast and colour-blindness checks used by the tests and the `/design` page |
-| `app/design/` | The `/design` page: every token and component, in light and dark |
+| `design/color.ts` | Contrast and colour-blindness checks used by the tests and the PDF |
+| `e2e/` | Axe (WCAG 2.1 AA) on every public and app page, in both themes |
 
 ## How the rules are enforced
 
@@ -23,7 +23,7 @@ and component guidelines). This repository implements it; it does not redesign i
 |---|---|
 | No colour outside the system | The Tailwind theme replaces all default colours, radii, fonts and text sizes, so `bg-red-500` does not exist. A test fails on any literal colour in `app/` or `components/`, except the photo-overlay colours copied from the PhotoFrame preview. |
 | Tokens and CSS never drift | A test regenerates `app/tokens.css` and fails if the committed file differs. |
-| Text contrast 4.5:1, control borders and focus 3:1, in both themes | `design/tokens.test.ts` checks every pair the system names; axe checks the rendered `/design` page in both themes (Playwright). |
+| Text contrast 4.5:1, control borders and focus 3:1, in both themes | `design/tokens.test.ts` checks every pair the system names; axe checks every rendered page in both themes (Playwright). |
 | Severity colours distinct for colour-blind users | Every pair of `sev-1` to `sev-4` differs by at least ΔE 15 under typical vision, protanopia, deuteranopia and tritanopia (D11). |
 | Reduced motion | Under `prefers-reduced-motion`, every animation stops and shows its final state; checked in the browser. |
 | Component guidelines | `components/ds/components.test.tsx` checks the code, name and action on every marker; needle angles; nameplate accessible value; disabled reason; rejected-photo state; breadcrumb; count plate. |
@@ -61,7 +61,7 @@ preview in the source. It uses only the system's tokens and components; its sear
 ## Running it
 
 ```sh
-npm run dev          # http://localhost:3000/design
+npm run dev          # http://localhost:3000
 npm run tokens       # after editing design/tokens.json
 npm test             # contracts, tokens, components
 npm run build && npm run e2e   # browser checks: axe in both themes, motion

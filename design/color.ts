@@ -1,5 +1,5 @@
 // Colour checks for the design system: WCAG contrast and colour-vision-deficiency separation.
-// Used by the /design page (to show the numbers) and by design/tokens.test.ts (to enforce them).
+// Used by the PDF renderer and by design/tokens.test.ts (to enforce them).
 
 import tokensJson from "./tokens.json";
 

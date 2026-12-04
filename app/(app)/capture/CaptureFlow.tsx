@@ -149,7 +149,7 @@ export function CaptureFlow() {
 
       {step === 1 && (
         <form
-          className="flex max-w-[640px] flex-col gap-6"
+          className="ds-enter flex max-w-[640px] flex-col gap-6"
           onSubmit={(e) => {
             e.preventDefault();
             if (!pointLabel.trim()) return setError("Name the inspection point so it can be found again next time.");
@@ -181,7 +181,7 @@ export function CaptureFlow() {
       )}
 
       {step === 2 && (
-        <div className="grid gap-8 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+        <div className="ds-enter grid gap-8 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
           <div className="flex flex-col gap-4">
             {photo ? (
               <PhotoFrame
@@ -278,7 +278,7 @@ export function CaptureFlow() {
       )}
 
       {step === 3 && (
-        <div className="flex max-w-[720px] flex-col gap-7">
+        <div className="ds-enter flex max-w-[720px] flex-col gap-7">
           <p className={`m-0 ${LEAD} text-muted`}>
             Optional, but each answer you give can be cited as evidence for a mechanism. Skip anything you cannot see.
           </p>
@@ -325,7 +325,7 @@ export function CaptureFlow() {
       )}
 
       {step === 4 && photo && (
-        <div className="grid gap-8 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+        <div className="ds-enter grid gap-8 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
           <PhotoFrame
             src={photo.url}
             alt={`Photo of ${pointLabel}, being measured`}

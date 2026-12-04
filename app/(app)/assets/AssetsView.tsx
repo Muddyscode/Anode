@@ -71,7 +71,7 @@ function Assets() {
           <ErrorLine>{error}</ErrorLine>
         </Panel>
       ) : (
-        <ul className="m-0 grid list-none gap-3 p-0 md:grid-cols-2">
+        <ul className="ds-stagger m-0 grid list-none gap-3 p-0 md:grid-cols-2">
           {assets.map((a) => {
             const latest = [...latestByPoint(state, a.id).values()];
             const worst = worstSeverity(latest.filter((i) => inspectionStatus(state, i) !== "rejected").map(finalSeverity));
@@ -81,7 +81,7 @@ function Assets() {
               <li key={a.id}>
                 <Link
                   href={`/assets/${a.id}`}
-                  className="group flex h-full flex-col gap-4 rounded-md border border-line bg-surface p-5 text-ink no-underline transition-colors hover:border-line-strong"
+                  className="ds-lift group flex h-full flex-col gap-4 rounded-md border border-line bg-surface p-5 text-ink no-underline"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex min-w-0 flex-col gap-1">
