@@ -75,3 +75,25 @@ Merged through #5. The source design system was updated with the D11 colours.
     recalibrated on the gold set in Stage 6.
 - The recommendation library and context questions are a first draft for Michael to correct (D5).
 
+## Stage 5: Grading engine (merged 19 Nov 2026)
+
+Merged through #6.
+
+## Stage 6: Measurement model (decisions given 19 Nov 2026)
+
+- **D13: how Stage 6 runs.** Split into 6a (Colab notebook, model API, evaluation harness, results
+  on a held-out public test set) and 6b (the same harness on Michael's gold set once labelled).
+  Model: U-Net from segmentation_models_pytorch (MIT) with a ResNet-18 encoder. Hosting: a free
+  Hugging Face Space (CPU). Training data: only datasets under CC BY 4.0 or more permissive, with
+  attribution in `model/ATTRIBUTION.md`.
+
+
+## Stages 7 to 10 (3 December 2026)
+
+Michael asked to finish the project and ship it to Vercel, keeping the brand, with no paid services except the AI.
+
+- **D14. Local-first storage.** With no paid Supabase project, the app stores everything in the browser (IndexedDB) and the same rules run as tested pure functions (`lib/store/model.ts`). The Supabase schema stays the target for accounts and sync (Phase 4).
+- **D15. Colour baseline until the U-Net is trained.** Measurement runs in the browser with a transparent colour rule (`lib/vision`), named `anode-colour-baseline` 0.1 on every finding and report. Checked against labelled sample photos in unit tests. It will over-read red-brown paint and staining; the staining question and the review step exist for that.
+- **D16. Claude is optional at runtime.** `/api/explain` uses `claude-opus-5-5` with structured output when `ANTHROPIC_API_KEY` is set, validated by `ExplainOutput` and `checkExplainOutput`. Without a key, or on any failure, the finding carries a rule-based draft from the same library and says so.
+- **D17. Reviewer identity.** A review, acknowledgement or signature needs the inspector's name and qualification first; Anode asks once and keeps it on the device.
+- **D18. Unslop pass (Michael's brief).** No eyebrow labels above titles; hero title 72 px maximum, centred; page prose 18 px; two font families (Space Grotesk, JetBrains Mono); tighter tracking as type grows; buttons lift on hover; edge-to-edge photography; a draggable sample carousel; a light and dark theme toggle; a preloader under one second.

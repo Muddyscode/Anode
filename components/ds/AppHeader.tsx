@@ -17,6 +17,8 @@ export interface AppHeaderProps {
   homeHref?: string;
   onNewInspection?: () => void;
   onAccount?: () => void;
+  /** Desktop search: called with the query on submit. */
+  onSearch?: (query: string) => void;
 }
 
 const NAV: { key: Section; label: string; href: string }[] = [
@@ -43,13 +45,13 @@ function AccountPlate({ initials, onAccount }: { initials: string; onAccount?: (
  * Phone: mark, breadcrumb, save status, account plate.
  * Desktop (container 768px and wider): mark and wordmark, Assets / Inspections / Reports, search, New inspection, save status, account.
  */
-export function AppHeader({ breadcrumb, saveStatus, initials, current, homeHref = "/", onNewInspection, onAccount }: AppHeaderProps) {
+export function AppHeader({ breadcrumb, saveStatus, initials, current, homeHref = "/", onNewInspection, onAccount, onSearch }: AppHeaderProps) {
   const parents = breadcrumb.slice(0, -1);
   const here = breadcrumb.at(-1) ?? "";
   return (
     <div className="@container">
     <header className="ds-grain flex h-14 items-center gap-3 border-b border-line px-4 @3xl:px-12">
-      <a href={homeHref} aria-label="Anode home" className="flex shrink-0 items-center gap-2 text-ink no-underline">
+      <a href={homeHref} aria-label="Anode home" className="flex shrink-0 items-center gap-2 text-ink no-underline @3xl:mr-6">
         <AnodeMark size={30} />
         <span className="hidden text-[22px] leading-[28px] font-bold tracking-[-0.03em] @3xl:inline" aria-hidden="true">
           anode
@@ -78,10 +80,19 @@ export function AppHeader({ breadcrumb, saveStatus, initials, current, homeHref 
             {item.label}
           </a>
         ))}
-        <form role="search" className="ml-auto" onSubmit={(e) => e.preventDefault()}>
+        <form
+          role="search"
+          className="ml-auto"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const q = new FormData(e.currentTarget).get("q");
+            onSearch?.(typeof q === "string" ? q.trim() : "");
+          }}
+        >
           <label className="sr-only" htmlFor="app-search">Search assets and inspections</label>
           <input
             id="app-search"
+            name="q"
             type="search"
             placeholder="Search"
             className="h-10 w-56 rounded-md border-[1.5px] border-line-strong bg-surface px-3 text-body text-ink placeholder:text-muted"

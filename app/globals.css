@@ -71,12 +71,32 @@
   animation: ds-marker-in var(--dur-marker) cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-/* Button press: 1px downward nudge over 80ms (Button guidelines). */
+/* Buttons: lift 1px with a soft shadow on hover, a 1px downward nudge on press (80ms). */
 .ds-press {
-  transition: transform 80ms ease-out;
+  transition:
+    transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 160ms ease-out,
+    border-color 160ms ease-out;
+}
+@media (hover: hover) {
+  .ds-press:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--ink) 55%, transparent);
+    filter: brightness(1.06);
+  }
+  .ds-press:hover:not(:disabled) .ds-arrow {
+    transform: translateX(3px);
+  }
 }
 .ds-press:active:not(:disabled) {
   transform: translateY(1px);
+  box-shadow: none;
+  transition-duration: 80ms;
+}
+.ds-arrow {
+  display: inline-block;
+  transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -88,8 +108,48 @@
   .ds-outline-draw { stroke-dashoffset: 0; }
   .ds-outline-pulse { display: none; }
   .ds-press,
-  .ds-press:active:not(:disabled) {
+  .ds-press:hover:not(:disabled),
+  .ds-press:active:not(:disabled),
+  .ds-arrow {
     transition: none;
     transform: none;
   }
+}
+
+/* Landing preloader: about 0.9s in total, then it is gone. Skipped under reduced motion. */
+@keyframes ds-preloader-out {
+  to { opacity: 0; visibility: hidden; transform: translateY(-12px); }
+}
+@keyframes ds-preloader-ring {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes ds-preloader-anode {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: scale(1); }
+}
+.ds-preloader {
+  animation: ds-preloader-out 280ms cubic-bezier(0.4, 0, 0.2, 1) 620ms forwards;
+}
+.ds-preloader-ring {
+  stroke-dasharray: 100;
+  animation: ds-preloader-ring 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.ds-preloader-anode {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ds-preloader-anode 220ms ease-out 380ms both;
+}
+/* Landing reveal: content rises in as the preloader lifts. */
+@keyframes ds-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.ds-rise {
+  animation: ds-rise 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(700ms + var(--i, 0) * 90ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-preloader { display: none; }
+  .ds-rise { animation: none; }
 }

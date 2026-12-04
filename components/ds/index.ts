@@ -7,3 +7,4 @@ export { PhotoFrame, type PhotoFrameProps, type OutlineCoordinates } from "./Pho
 export { SeverityGauge, type SeverityGaugeProps } from "./SeverityGauge";
 export { SeverityMarker, type SeverityMarkerProps } from "./SeverityMarker";
 export { SEVERITY, SEVERITIES, type Severity } from "./severity";
+export { AnodeMark } from "./AnodeMark";
