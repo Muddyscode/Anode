@@ -97,7 +97,7 @@ export function RemainingLife() {
           {r ? (
             <>
               <div className="flex flex-col gap-3">
-                <span className={`inline-flex w-fit items-center gap-2 font-mono text-label uppercase ${r.verdict === "below_minimum" ? "text-danger-text" : "text-ink"}`}>
+                <span className={`inline-flex w-fit items-center gap-2 text-body font-medium ${r.verdict === "below_minimum" ? "text-danger-text" : "text-ink"}`}>
                   <span aria-hidden="true" className="size-2 rounded-full" style={{ background: r.verdict === "below_minimum" ? "var(--sev-4)" : r.verdict === "ok" && r.remainingLifeYears !== null && r.remainingLifeYears < 4 ? "var(--sev-3)" : "var(--sev-1)" }} />
                   {VERDICT[r.verdict].title}
                 </span>
@@ -110,7 +110,7 @@ export function RemainingLife() {
                 <Readout label="Corrosion allowance left" value={len(Math.max(0, r.allowanceMm))} />
                 <Readout label="Next inspection" value={r.nextInspectionDate} />
               </dl>
-              <p className="m-0 text-[18px] leading-[28px] text-muted">
+              <p className="m-0 text-card text-muted">
                 {r.verdict === "ok" && <>The {r.governing === "short_term" ? "short-term" : "long-term"} rate governs because it is higher. </>}
                 {VERDICT[r.verdict].body}
               </p>
@@ -144,10 +144,10 @@ function LifeBar({ initial, latest, required }: { initial: number; latest: numbe
       <div className="relative h-3 overflow-hidden rounded-sm bg-panel" role="img" aria-label={`${Math.round(used * 100)}% of the corrosion allowance used`}>
         <span
           className="absolute inset-y-0 left-0 rounded-sm transition-[width,background-color] duration-500 ease-out"
-          style={{ width: `${used * 100}%`, background: used >= 1 ? "var(--sev-4)" : used > 0.75 ? "var(--sev-3)" : "var(--cobalt)" }}
+          style={{ width: `${used * 100}%`, background: used >= 1 ? "var(--sev-4)" : used > 0.75 ? "var(--sev-3)" : "var(--ink)" }}
         />
       </div>
-      <div className="flex justify-between font-mono text-[12px] text-muted">
+      <div className="flex justify-between font-mono text-readout text-muted">
         <span>{Math.round(used * 100)}% of allowance used</span>
         <span>{Math.max(0, Math.round((1 - used) * 100))}% left</span>
       </div>

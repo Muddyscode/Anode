@@ -169,7 +169,7 @@ export function CaptureFlow() {
           {points.length > 0 && (
             <div className="flex flex-wrap gap-2">
               {points.map((p) => (
-                <button key={p.id} type="button" onClick={() => setPointLabel(p.label)} className="ds-press min-h-9 rounded-sm border border-line px-3 font-mono text-[11px] tracking-[0.08em] text-muted uppercase">
+                <button key={p.id} type="button" onClick={() => setPointLabel(p.label)} className="ds-press min-h-9 rounded-sm border border-line px-3 text-small text-muted">
                   {p.label}
                 </button>
               ))}
@@ -247,7 +247,7 @@ export function CaptureFlow() {
               options={(Object.keys(SCALE) as ScaleReference[]).map((k) => ({ value: k, label: SCALE[k] }))}
               onChange={setScale}
             />
-            <p className="m-0 border-l-2 border-line-strong pl-3 text-[13px] leading-[18px] text-muted">
+            <p className="m-0 border-l-2 border-line-strong pl-3 text-small text-muted">
               Coins are not accepted: their size varies by country. Without a scale reference a photo cannot be graded.
             </p>
             <Choice
@@ -347,7 +347,7 @@ export function CaptureFlow() {
                     </li>
                   ))}
                 </ol>
-                <p className="m-0 text-[13px] leading-[18px] text-muted">The grade comes from plain, tested rules. The AI explains; it cannot change a grade.</p>
+                <p className="m-0 text-small text-muted">The grade comes from plain, tested rules. The AI explains; it cannot change a grade.</p>
               </>
             ) : (
               <>

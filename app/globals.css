@@ -1,8 +1,6 @@
 @import "tailwindcss";
 @import "./tokens.css";
 
-/* Type styles used by name on the /design page. */
-@source inline("text-{display,title,body,button,grade,marker,readout,label}");
 
 /* Galvanic Steel: base, materials and motion. Values come from app/tokens.css (generated). */
 
@@ -11,6 +9,17 @@
     background: var(--ground);
     color: var(--ink);
     font-family: var(--font-sans);
+  }
+  /* Headings: one family, upright, 400 or 500. Wrapped lines balance; prose avoids lone last words. */
+  h1, h2, h3, h4 {
+    font-weight: 500;
+    text-wrap: balance;
+  }
+  p, li, dd, figcaption {
+    text-wrap: pretty;
+  }
+  strong, b {
+    font-weight: 500;
   }
   :focus-visible {
     outline: 2px solid var(--cobalt);
@@ -288,13 +297,7 @@ header nav .ds-underline::after { left: 12px; right: 12px; bottom: 4px; }
   .ds-underline:hover::after { transform: scaleX(1); transform-origin: left; }
 }
 .ds-underline[aria-current="page"]::after { transform: scaleX(1); }
-@keyframes ds-ping {
-  0% { transform: scale(1); opacity: 0.7; }
-  80%, 100% { transform: scale(3); opacity: 0; }
-}
-.ds-ping { animation: ds-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .ds-ping { animation: none; opacity: 0; }
   .ds-underline::after { transition: none; }
 }
 
@@ -323,4 +326,37 @@ header nav .ds-underline::after { left: 12px; right: 12px; bottom: 4px; }
 }
 @media (hover: hover) {
   .ds-lift:hover .ds-arrow { transform: translateX(4px); }
+}
+
+/* Landing hero: the photo settles, a scan line sweeps down and reveals the measured outline,
+   then the reading lands. About 3.5 s in all, once. */
+@keyframes ds-hero-photo {
+  from { opacity: 0; filter: saturate(0.4) brightness(0.92); }
+  to { opacity: 1; filter: none; }
+}
+.ds-hero-photo { animation: ds-hero-photo 1200ms ease-out 900ms both; }
+@keyframes ds-scan {
+  0% { transform: translateY(0); opacity: 0; }
+  6% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+.ds-scan { animation: ds-scan 1700ms cubic-bezier(0.45, 0, 0.3, 1) 1300ms both; }
+@keyframes ds-scan-reveal {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+.ds-scan-reveal > path:first-child { animation: ds-scan-reveal 1700ms cubic-bezier(0.45, 0, 0.3, 1) 1300ms both; }
+.ds-hero-pulse { animation-delay: 3200ms; }
+@keyframes ds-corner {
+  from { opacity: 0; transform: scale(1.6); }
+  to { opacity: 1; transform: none; }
+}
+.ds-corner { animation: ds-corner 600ms cubic-bezier(0.2, 0.8, 0.2, 1) 1000ms both; }
+.ds-reading { animation: ds-rise 800ms cubic-bezier(0.2, 0.8, 0.2, 1) 2800ms both; }
+.ds-reading .ds-needle { animation-delay: 3100ms; }
+.ds-reading .ds-marker-in { animation-delay: 3300ms; }
+@media (prefers-reduced-motion: reduce) {
+  .ds-hero-photo, .ds-scan-reveal > path:first-child, .ds-corner, .ds-reading { animation: none; }
+  .ds-scan { display: none; }
 }

@@ -6,7 +6,7 @@ export function ToolPage({ title, lead, inputs, result, method }: { title: strin
   return (
     <main className="mx-auto flex max-w-[1240px] flex-col gap-16 px-4 pt-12 pb-32 md:px-12 md:pt-20">
       <div className="ds-enter flex max-w-[760px] flex-col gap-5">
-        <h1 className="m-0 text-balance text-[40px] leading-[44px] font-bold tracking-[-0.04em] text-ink md:text-[60px] md:leading-[62px]">{title}</h1>
+        <h1 className="m-0 text-display text-ink md:text-hero">{title}</h1>
         <p className={`m-0 ${LEAD} text-muted`}>{lead}</p>
       </div>
       <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16">
@@ -18,8 +18,8 @@ export function ToolPage({ title, lead, inputs, result, method }: { title: strin
         </section>
       </div>
       <section aria-labelledby="method" className="flex max-w-[760px] flex-col gap-6 border-t border-line pt-10">
-        <h2 id="method" className="m-0 text-[28px] leading-[32px] font-bold tracking-[-0.03em] text-ink">How it is worked out</h2>
-        <div className={`flex flex-col gap-4 ${LEAD} text-muted [&_strong]:font-semibold [&_strong]:text-ink`}>{method}</div>
+        <h2 id="method" className="m-0 text-headline text-ink">How it is worked out</h2>
+        <div className={`flex flex-col gap-4 ${LEAD} text-muted [&_strong]:font-medium [&_strong]:text-ink`}>{method}</div>
       </section>
     </main>
   );
@@ -29,10 +29,10 @@ export function ToolPage({ title, lead, inputs, result, method }: { title: strin
 export function Figure({ value, unit, label }: { value: string; unit?: string; label: string }) {
   return (
     <div className="flex flex-col gap-2">
-      <span className="font-mono text-label text-muted uppercase">{label}</span>
+      <span className="text-body text-muted">{label}</span>
       <span className="flex items-baseline gap-2 text-ink">
-        <span className="font-mono text-[56px] leading-[56px] font-medium tracking-[-0.05em] tabular-nums md:text-[72px] md:leading-[72px]">{value}</span>
-        {unit && <span className="font-mono text-[18px] text-muted">{unit}</span>}
+        <span className="font-mono text-display font-medium tracking-[-0.05em] tabular-nums md:text-hero md:tracking-[-0.06em]">{value}</span>
+        {unit && <span className="text-lead text-muted">{unit}</span>}
       </span>
     </div>
   );

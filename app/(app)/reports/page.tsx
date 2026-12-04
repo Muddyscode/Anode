@@ -26,8 +26,8 @@ export default function Reports() {
               <Link href={`/reports/${r.id}`} className="ds-lift flex items-center gap-5 rounded-md border border-line bg-surface p-5 text-ink no-underline">
                 <span className="font-mono text-readout text-muted">{r.number}</span>
                 <span className="flex min-w-0 flex-1 flex-col gap-1">
-                  <span className={`text-[17px] leading-[22px] font-semibold ${r.status === "void" ? "text-muted line-through" : "text-ink"}`}>{r.title}</span>
-                  <span className="text-[14px] leading-[20px] text-muted">
+                  <span className={`text-card font-medium ${r.status === "void" ? "text-muted line-through" : "text-ink"}`}>{r.title}</span>
+                  <span className="text-small text-muted">
                     {r.inspectionIds.length} finding{r.inspectionIds.length === 1 ? "" : "s"} · {r.signedAt ? `signed ${fmtDay(r.signedAt)}` : `created ${fmtDay(r.createdAt)}`}
                   </span>
                 </span>

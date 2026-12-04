@@ -37,12 +37,12 @@ export function RustGrade() {
       inputs={
         <>
           <div className="flex flex-col gap-4">
-            <label htmlFor="pct" className="font-mono text-label text-muted uppercase">
+            <label htmlFor="pct" className="text-body font-medium text-ink">
               Area rusted
             </label>
             <div className="flex items-baseline gap-2">
-              <span className="font-mono text-[44px] leading-[44px] font-medium tracking-[-0.04em] text-ink tabular-nums">{fmt(pct)}</span>
-              <span className="font-mono text-[18px] text-muted">%</span>
+              <span className="font-mono text-display font-medium tracking-[-0.05em] text-ink tabular-nums">{fmt(pct)}</span>
+              <span className="text-lead text-muted">%</span>
             </div>
             <input
               id="pct"
@@ -55,7 +55,7 @@ export function RustGrade() {
               aria-valuetext={`${fmt(pct)} percent`}
               className="w-full accent-cobalt"
             />
-            <div className="flex justify-between font-mono text-[12px] text-muted" aria-hidden="true">
+            <div className="flex justify-between font-mono text-readout text-muted" aria-hidden="true">
               <span>0.01%</span>
               <span>0.5%</span>
               <span>8%</span>
@@ -74,11 +74,11 @@ export function RustGrade() {
       result={
         <Panel grain className="ds-live flex flex-col gap-8 p-5 md:p-8">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <Figure label="ISO 4628-3" value={`Ri ${g.gradeValue}`} />
+            <Figure label="Rust grade, ISO 4628-3" value={`Ri ${g.gradeValue}`} />
             <SeverityGauge severity={g.severity} confidence={g.confidence} animate={false} />
           </div>
           <SeverityMarker key={g.severity} severity={g.severity} />
-          <p className="m-0 text-[18px] leading-[28px] text-ink">
+          <p className="m-0 text-card text-ink">
             {SEVERITY[g.severity].action}.{" "}
             <span className="text-muted">
               {g.severityRaisedReason ??
@@ -87,7 +87,7 @@ export function RustGrade() {
                   : `Ri ${g.gradeValue} maps to ${g.severity}.`)}
             </span>
           </p>
-          <table className="w-full border-collapse font-mono text-[13px]">
+          <table className="w-full border-collapse font-mono text-readout">
             <caption className="sr-only">Rust grade bands</caption>
             <thead>
               <tr className="text-left text-muted">
@@ -104,7 +104,7 @@ export function RustGrade() {
                 return (
                   <tr key={b.ri} aria-current={on ? "true" : undefined} className={`border-t border-line transition-colors duration-300 ${on ? "bg-panel text-ink" : "text-muted"}`}>
                     <td className="py-2 pl-2">
-                      <span className={on ? "font-bold" : ""}>Ri {b.ri}</span>
+                      <span className={on ? "font-medium" : ""}>Ri {b.ri}</span>
                     </td>
                     <td className="py-2">{b.ri === 0 ? "0%" : b.ri === 5 ? `> ${from}%` : `> ${from}% to ${b.upTo}%`}</td>
                     <td className="py-2 pr-2 text-right">{RI_SEVERITY[b.ri]}</td>

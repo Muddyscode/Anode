@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import { Button } from "@/components/ds";
 import { Shell } from "@/components/app/Shell";
-import { ErrorLine, LEAD, Label, LinkButton, PageHead, Panel, SeverityTag, StatusTag } from "@/components/app/ui";
+import { ErrorLine, LEAD, LinkButton, PageHead, Panel, SeverityTag, StatusTag } from "@/components/app/ui";
 import { ASSET_TYPE, ENVIRONMENT } from "@/lib/labels";
 import { loadSampleData } from "@/lib/samples";
 import { useStore } from "@/lib/store/StoreProvider";
@@ -46,17 +46,17 @@ function Assets() {
 
       {q && (
         <div className="flex items-center gap-3">
-          <Label>
+          <p className="m-0 text-body text-muted">
             {assets.length} result{assets.length === 1 ? "" : "s"} for “{q}”
-          </Label>
-          <Link href="/assets" className="text-[14px] text-link">Clear</Link>
+          </p>
+          <Link href="/assets" className="text-small text-link">Clear</Link>
         </div>
       )}
 
       {state.assets.length === 0 ? (
         <Panel grain className="relative flex flex-col gap-6 overflow-hidden p-6 md:p-10">
           <div className="flex max-w-[560px] flex-col gap-3">
-            <h2 className="m-0 text-[28px] leading-[32px] font-bold tracking-[-0.03em] text-ink">Start with the asset you are standing in front of.</h2>
+            <h2 className="m-0 text-headline text-ink">Start with the asset you are standing in front of.</h2>
             <p className={`m-0 ${LEAD} text-muted`}>
               An asset is a tank, pipe run, beam or hull plate. Each one holds inspection points, so the same spot can be
               photographed and compared over time. Everything stays on this device.
@@ -85,8 +85,8 @@ function Assets() {
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex min-w-0 flex-col gap-1">
-                      <span className="text-title text-ink">{a.name}</span>
-                      <span className="text-[14px] leading-[20px] text-muted">
+                      <span className="text-card font-medium text-ink">{a.name}</span>
+                      <span className="text-small text-muted">
                         {ASSET_TYPE[a.assetType]} · {ENVIRONMENT[a.environment]}
                         {a.location ? ` · ${a.location}` : ""}
                       </span>

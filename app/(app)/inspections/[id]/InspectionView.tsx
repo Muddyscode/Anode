@@ -36,7 +36,7 @@ function EscalationCard({ e, locked, onAck }: { e: EscalationState; locked: bool
   return (
     <div className="flex flex-col gap-3 rounded-md border-[1.5px] border-sev-4 bg-surface p-4">
       <div className="flex flex-col gap-1">
-        <h3 className="m-0 text-[17px] leading-[22px] font-semibold text-ink">{copy.title}</h3>
+        <h3 className="m-0 text-card font-medium text-ink">{copy.title}</h3>
         <p className="m-0 text-body text-muted">{copy.body}</p>
       </div>
       {e.acknowledgedAt ? (
@@ -252,7 +252,7 @@ export function InspectionView() {
             </div>
           )}
           <Panel className="flex flex-col gap-4 p-5">
-            <h2 className="m-0 text-title tracking-[-0.02em] text-ink">Your review</h2>
+            <h2 className="m-0 text-title text-ink">Your review</h2>
             <ReviewPanel i={i} locked={locked} />
             {status === "ready" && (
               <div><LinkButton href={`/reports/new?i=${i.id}`}>Add to a report <span className="ds-arrow" aria-hidden="true">→</span></LinkButton></div>
@@ -282,12 +282,12 @@ export function InspectionView() {
               const cited = i.answers.filter((a) => h.evidenceAnswerIds.includes(a.answerId));
               return (
                 <li key={h.mechanismCode} className="flex gap-4">
-                  <span className="font-mono text-[22px] leading-[28px] font-medium text-muted">{n + 1}</span>
+                  <span className="font-mono text-title text-muted">{n + 1}</span>
                   <div className="flex flex-col gap-1">
-                    <h3 className="m-0 text-[17px] leading-[24px] font-semibold text-ink">{mechanismName(h.mechanismCode)}</h3>
+                    <h3 className="m-0 text-card font-medium text-ink">{mechanismName(h.mechanismCode)}</h3>
                     <p className="m-0 text-body text-muted">{h.visualEvidence}</p>
                     {cited.length > 0 && (
-                      <p className="m-0 text-[13px] leading-[18px] text-muted">
+                      <p className="m-0 text-small text-muted">
                         From your answers: {cited.map((a) => `${QUESTIONS.find((q) => q.key === a.questionKey)?.prompt.replace(/\?.*$/, "")}: ${answerText(a.value)}`).join("; ")}
                       </p>
                     )}
@@ -307,7 +307,7 @@ export function InspectionView() {
               </li>
             ))}
           </ol>
-          <p className="m-0 text-[13px] leading-[18px] text-muted">From Anode&rsquo;s fixed recommendation library. Pit depth and wall loss need thickness readings; a photo cannot show them.</p>
+          <p className="m-0 text-small text-muted">From Anode&rsquo;s fixed recommendation library. Pit depth and wall loss need thickness readings; a photo cannot show them.</p>
         </section>
       </div>
 
@@ -327,7 +327,7 @@ export function InspectionView() {
         {history.length > 0 && (
           <ol className="m-0 flex list-none flex-col gap-2 border-t border-line p-0 pt-4">
             {history.map((h) => (
-              <li key={h.id} className="flex flex-wrap gap-x-4 text-[14px] leading-[20px]">
+              <li key={h.id} className="flex flex-wrap gap-x-4 text-small">
                 <span className="font-mono text-muted">{fmtDate(h.at)}</span>
                 <span className="text-ink">{h.action.replaceAll("_", " ")}</span>
                 <span className="text-muted">{h.detail}</span>

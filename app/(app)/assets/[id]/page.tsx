@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Shell } from "@/components/app/Shell";
 import { Thumb } from "@/components/app/Thumb";
-import { Label, LinkButton, PageHead, Panel, Readout, Rule, SeverityTag, StatusTag, fmtDay } from "@/components/app/ui";
+import { LinkButton, PageHead, Panel, Readout, Rule, SeverityTag, StatusTag, fmtDay } from "@/components/app/ui";
 import { ASSET_TYPE, ENVIRONMENT, MATERIAL } from "@/lib/labels";
 import { useStore } from "@/lib/store/StoreProvider";
 import { STATUS_LABEL, finalSeverity, inspectionStatus } from "@/lib/store/model";
@@ -57,12 +57,7 @@ export default function AssetPage() {
               return (
                 <li key={p.id}>
                   <Panel className="flex flex-col gap-3 p-4 md:p-5">
-                    <div className="flex items-baseline justify-between gap-3">
-                      <h3 className="m-0 text-[17px] leading-[22px] font-semibold text-ink">{p.label}</h3>
-                      <Label>
-                        {history.length} inspection{history.length === 1 ? "" : "s"}
-                      </Label>
-                    </div>
+                    <h3 className="m-0 text-card font-medium text-ink">{p.label}</h3>
                     <ul className="m-0 flex list-none flex-col p-0">
                       {history.map((i) => {
                         const st = inspectionStatus(state, i);

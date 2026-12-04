@@ -87,11 +87,11 @@ export default function ReportPage() {
                 <li key={i.id} className="flex items-center gap-4 border-t border-line py-4 first:border-t-0">
                   <Thumb photoId={i.photo.id} alt={`Photo of ${point}`} className="w-24" />
                   <Link href={`/inspections/${i.id}`} className="flex min-w-0 flex-1 flex-col gap-2 text-ink no-underline">
-                    <span className="text-[17px] leading-[22px] font-semibold">{point}</span>
+                    <span className="text-card font-medium">{point}</span>
                     <SeverityTag severity={finalSeverity(i)} />
                   </Link>
                   {report.status === "draft" && items.length > 1 && (
-                    <button type="button" className="text-[14px] text-link" onClick={() => update((s) => removeFromReport(s, report.id, i.id))}>
+                    <button type="button" className="text-small text-link" onClick={() => update((s) => removeFromReport(s, report.id, i.id))}>
                       Remove
                     </button>
                   )}
@@ -104,7 +104,7 @@ export default function ReportPage() {
         <Panel grain className="flex flex-col gap-5 p-5 md:p-6">
           {report.status === "draft" && (
             <>
-              <h2 className="m-0 text-title tracking-[-0.02em] text-ink">Sign the report</h2>
+              <h2 className="m-0 text-title text-ink">Sign the report</h2>
               {blockers.length > 0 ? (
                 <>
                   <p className="m-0 text-body text-muted">Before you can sign:</p>
@@ -132,7 +132,7 @@ export default function ReportPage() {
                 </>
               )}
               <div>
-                <button type="button" className="text-[14px] text-link" onClick={() => { update((s) => deleteDraftReport(s, report.id)); router.push("/reports"); }}>
+                <button type="button" className="text-small text-link" onClick={() => { update((s) => deleteDraftReport(s, report.id)); router.push("/reports"); }}>
                   Delete draft
                 </button>
               </div>
@@ -141,7 +141,7 @@ export default function ReportPage() {
 
           {report.status !== "draft" && (
             <>
-              <h2 className="m-0 text-title tracking-[-0.02em] text-ink">{report.status === "signed" ? "Signed" : "Void"}</h2>
+              <h2 className="m-0 text-title text-ink">{report.status === "signed" ? "Signed" : "Void"}</h2>
               <dl className="m-0 grid grid-cols-2 gap-4">
                 <Readout label="Signed by" value={report.signer?.name} />
                 <Readout label="Qualification" value={report.signer?.qualification} />
@@ -150,7 +150,7 @@ export default function ReportPage() {
               </dl>
               <div className="flex flex-col gap-1">
                 <span className="font-mono text-label text-muted uppercase">SHA-256 of the PDF</span>
-                <code className="font-mono text-[12px] leading-[18px] break-all text-ink">{report.sha256}</code>
+                <code className="font-mono text-readout break-all text-ink">{report.sha256}</code>
               </div>
               {report.voidReason && <p className="m-0 border-l-2 border-sev-4 pl-3 text-body text-ink">{report.voidReason}</p>}
               {pdfUrl && (
