@@ -42,7 +42,7 @@ const T = truth as Record<string, number>;
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <Reveal as="section" aria-labelledby={id} className="flex scroll-mt-28 flex-col gap-6 border-t border-line pt-10">
-      <h2 id={id} className="m-0 text-[28px] leading-[32px] font-bold tracking-[-0.03em] text-ink md:text-[34px] md:leading-[38px]">
+      <h2 id={id} className="m-0 text-headline text-ink">
         {title}
       </h2>
       {children}
@@ -50,7 +50,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
   );
 }
 
-const P = ({ children }: { children: ReactNode }) => <p className={`m-0 max-w-[720px] ${LEAD} text-muted [&_strong]:font-semibold [&_strong]:text-ink`}>{children}</p>;
+const P = ({ children }: { children: ReactNode }) => <p className={`m-0 max-w-[720px] ${LEAD} text-muted [&_strong]:font-medium [&_strong]:text-ink`}>{children}</p>;
 const TH = "py-3 pr-4 text-left font-mono text-label font-normal text-muted uppercase";
 const TD = "border-t border-line py-3 pr-4 align-top";
 
@@ -59,11 +59,11 @@ export default function Methods() {
   return (
     <main className="mx-auto flex max-w-[1240px] flex-col gap-16 px-4 pt-12 pb-32 md:px-12 md:pt-20">
       <div className="ds-enter flex max-w-[820px] flex-col gap-5">
-        <h1 className="m-0 text-balance text-[44px] leading-[46px] font-bold tracking-[-0.045em] text-ink md:text-[72px] md:leading-[72px]">Methods and limits.</h1>
+        <h1 className="m-0 text-display text-ink md:text-hero">Methods and limits.</h1>
         <p className={`m-0 ${LEAD} text-muted`}>
           Everything Anode does to a photo, with the numbers it uses. The constants on this page are imported from the same code that grades findings, so this page cannot drift from the app.
         </p>
-        <p className="m-0 font-mono text-[13px] tracking-[0.04em] text-muted">
+        <p className="m-0 font-mono text-readout text-muted">
           Rules {GRADING_RULES_VERSION} / {STANDARD.code}:{STANDARD.edition} / {BASELINE.modelName} {BASELINE.modelVersion}
         </p>
       </div>
@@ -73,7 +73,7 @@ export default function Methods() {
           <ol className="sticky top-28 m-0 flex list-none flex-col gap-3 p-0">
             {SECTIONS.map(([id, t]) => (
               <li key={id}>
-                <a href={`#${id}`} className="ds-underline relative text-[15px] text-muted no-underline hover:text-ink">
+                <a href={`#${id}`} className="ds-underline relative text-body text-muted no-underline hover:text-ink">
                   {t}
                 </a>
               </li>
@@ -84,11 +84,10 @@ export default function Methods() {
         <div className="flex min-w-0 flex-col gap-20">
           <Section id="pipeline" title="Pipeline">
             <ol className="m-0 grid list-none gap-px overflow-hidden rounded-md border border-line bg-line p-0 sm:grid-cols-2 xl:grid-cols-3">
-              {PIPELINE.map(([t, b], i) => (
+              {PIPELINE.map(([t, b]) => (
                 <li key={t} className="flex flex-col gap-3 bg-surface p-6">
-                  <span className="font-mono text-[13px] text-muted">0{i + 1}</span>
-                  <h3 className="m-0 text-[20px] leading-[26px] font-bold tracking-[-0.02em] text-ink">{t}</h3>
-                  <p className="m-0 text-[16px] leading-[24px] text-muted">{b}</p>
+                  <h3 className="m-0 text-title text-ink">{t}</h3>
+                  <p className="m-0 text-card text-muted">{b}</p>
                 </li>
               ))}
             </ol>
@@ -102,7 +101,7 @@ export default function Methods() {
               ISO 4628-3 gives a typical rusted area per grade. A measurement gets the <strong>lowest grade whose published area is at or above it</strong>, so Anode rounds up and never under-grades. The standard is cited, not reproduced.
             </P>
             <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Grade bands">
-              <table className="w-full min-w-[520px] border-collapse text-[15px] text-ink">
+              <table className="w-full min-w-[520px] border-collapse text-body text-ink">
                 <caption className="sr-only">Percent of area rusted to Ri and severity</caption>
                 <thead>
                   <tr>
@@ -130,8 +129,8 @@ export default function Methods() {
             </div>
             <div className="grid gap-10 md:grid-cols-2">
               <div className="flex flex-col gap-4">
-                <h3 className="m-0 text-[20px] leading-[26px] font-bold tracking-[-0.02em] text-ink">Defect floors</h3>
-                <table className="w-full border-collapse text-[15px] text-ink">
+                <h3 className="m-0 text-title text-ink">Defect floors</h3>
+                <table className="w-full border-collapse text-body text-ink">
                   <tbody>
                     {(Object.keys(DEFECT_SEVERITY_FLOOR) as (keyof typeof DEFECT_SEVERITY_FLOOR)[]).map((d) => (
                       <tr key={d}>
@@ -145,8 +144,8 @@ export default function Methods() {
                 </table>
               </div>
               <div className="flex flex-col gap-4">
-                <h3 className="m-0 text-[20px] leading-[26px] font-bold tracking-[-0.02em] text-ink">Confidence</h3>
-                <table className="w-full border-collapse font-mono text-[15px] text-ink">
+                <h3 className="m-0 text-title text-ink">Confidence</h3>
+                <table className="w-full border-collapse font-mono text-body text-ink">
                   <tbody>
                     <tr><td className={TD}>High</td><td className={`${TD} text-right`}>score ≥ {CONFIDENCE_THRESHOLDS.high}</td></tr>
                     <tr><td className={TD}>Medium</td><td className={`${TD} text-right`}>score ≥ {CONFIDENCE_THRESHOLDS.medium}</td></tr>
@@ -164,7 +163,7 @@ export default function Methods() {
           <Section id="checks" title="Photo checks">
             <P>Run on the device before anything is measured. A photo that fails is refused with a retake tip.</P>
             <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Photo checks">
-              <table className="w-full min-w-[520px] border-collapse text-[15px] text-ink">
+              <table className="w-full min-w-[520px] border-collapse text-body text-ink">
                 <thead>
                   <tr>
                     <th className={TH}>Check</th>
@@ -187,7 +186,7 @@ export default function Methods() {
               Today the app runs <strong>{BASELINE.modelName} {BASELINE.modelVersion}</strong>, a transparent colour baseline: it scores each pixel for rust colour on painted steel (red-dominant, orange to brown hue, saturated), cleans the mask with morphological opening and closing, and traces the outline. It is a stand-in for a trained segmentation model, which replaces it behind the same contract.
             </P>
             <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Baseline against samples">
-              <table className="w-full min-w-[520px] border-collapse text-[15px] text-ink">
+              <table className="w-full min-w-[520px] border-collapse text-body text-ink">
                 <caption className="sr-only">Baseline against labelled samples</caption>
                 <thead>
                   <tr>
@@ -224,7 +223,7 @@ export default function Methods() {
                 ["Fallback", "With no API key, or on any error, plain rules write the explanation instead. The report says which one did."],
               ].map(([k, v], i) => (
                 <li key={i} className="flex flex-col gap-1 border-t border-line py-5 first:border-t-0 first:pt-0 sm:flex-row sm:gap-6">
-                  <span className="shrink-0 font-mono text-label text-ink uppercase sm:w-24 sm:pt-1">{k}</span>
+                  <span className="shrink-0 text-lead font-medium text-ink sm:w-24">{k}</span>
                   <span className={`${LEAD} text-muted`}>{v}</span>
                 </li>
               ))}
@@ -236,8 +235,8 @@ export default function Methods() {
             <ul className="m-0 grid list-none gap-px overflow-hidden rounded-md border border-line bg-line p-0 md:grid-cols-2">
               {Object.values(ESCALATION).map((e) => (
                 <li key={e.title} className="flex flex-col gap-2 bg-surface p-6">
-                  <h3 className="m-0 text-[18px] leading-[24px] font-bold tracking-[-0.015em] text-ink">{e.title}</h3>
-                  <p className="m-0 text-[16px] leading-[24px] text-muted">{e.body}</p>
+                  <h3 className="m-0 text-title text-ink">{e.title}</h3>
+                  <p className="m-0 text-card text-muted">{e.body}</p>
                 </li>
               ))}
             </ul>

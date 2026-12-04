@@ -44,7 +44,7 @@ function NewReport() {
           <p className={`m-0 ${LEAD} text-muted`}>No findings are ready. Review a finding and acknowledge its escalations first.</p>
         ) : (
           <fieldset className="m-0 flex flex-col border-0 p-0">
-            <legend className="mb-3 p-0 text-title tracking-[-0.02em] text-ink">Findings</legend>
+            <legend className="mb-3 p-0 text-title text-ink">Findings</legend>
             {ready.map((i) => {
               const point = state.points.find((p) => p.id === i.pointId)?.label ?? "Point";
               const asset = state.assets.find((a) => a.id === i.assetId)?.name ?? "";
@@ -59,8 +59,8 @@ function NewReport() {
                   />
                   <Thumb photoId={i.photo.id} alt="" className="w-20" />
                   <span className="flex min-w-0 flex-1 flex-col gap-1">
-                    <span className="text-[17px] leading-[22px] font-semibold text-ink">{point}</span>
-                    <span className="text-[14px] leading-[20px] text-muted">{asset} · {fmtDay(i.createdAt)}</span>
+                    <span className="text-card font-medium text-ink">{point}</span>
+                    <span className="text-small text-muted">{asset} · {fmtDay(i.createdAt)}</span>
                   </span>
                   <SeverityTag severity={finalSeverity(i)} />
                 </label>

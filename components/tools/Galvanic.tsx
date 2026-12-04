@@ -62,7 +62,7 @@ export function Galvanic() {
         <Panel grain className="flex flex-col gap-8 p-5 md:p-8">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <Figure label="Potential difference" value={r.deltaVolts.toFixed(2)} unit="V" />
-            <span className="inline-flex items-center gap-3 font-mono text-label text-ink uppercase">
+            <span className="inline-flex items-center gap-3 text-body font-medium text-ink">
               <span aria-hidden="true" className="h-6 w-[8px] rounded-sm transition-colors duration-300" style={{ background: RISK[r.risk].fill }} />
               {RISK[r.risk].label} risk
             </span>
@@ -76,7 +76,7 @@ export function Galvanic() {
                 <span key={m.key} className="absolute top-[26px] h-3 w-px bg-line-strong" style={{ left: `${x(m.volts)}%` }} />
               ))}
               <span
-                className="absolute top-[30px] h-[5px] rounded-sm bg-cobalt transition-[left,width] duration-500 ease-out"
+                className="absolute top-[30px] h-[5px] rounded-sm bg-ink transition-[left,width] duration-500 ease-out"
                 style={{ left: `${x(r.anode.volts)}%`, width: `${x(r.cathode.volts) - x(r.anode.volts)}%` }}
               />
               {[r.anode, r.cathode].map((m, i) => (
@@ -85,22 +85,22 @@ export function Galvanic() {
                   className="absolute top-0 flex -translate-x-1/2 flex-col items-center gap-1 transition-[left] duration-500 ease-out"
                   style={{ left: `${x(m.volts)}%` }}
                 >
-                  <span className="font-mono text-[11px] tracking-[0.08em] text-ink uppercase">{i === 0 ? "Anode" : "Cathode"}</span>
+                  <span className="text-small text-ink">{i === 0 ? "Anode" : "Cathode"}</span>
                   <span className="mt-[6px] size-3 rounded-full border-2 border-ink bg-surface" />
                 </span>
               ))}
             </div>
-            <div className="flex justify-between font-mono text-[12px] text-muted">
+            <div className="flex justify-between font-mono text-readout text-muted">
               <span>Active, corrodes</span>
               <span>Noble, protected</span>
             </div>
           </div>
 
           <dl className="m-0 grid grid-cols-2 gap-6">
-            <Readout label="Corrodes" value={<span className="text-[18px] leading-[24px]">{r.anode.name}</span>} />
-            <Readout label="Protected" value={<span className="text-[18px] leading-[24px]">{r.cathode.name}</span>} />
+            <Readout label="Corrodes" value={<span className="font-sans text-card">{r.anode.name}</span>} />
+            <Readout label="Protected" value={<span className="font-sans text-card">{r.cathode.name}</span>} />
           </dl>
-          <ul className="m-0 flex list-none flex-col gap-3 p-0 text-[18px] leading-[28px] text-muted">
+          <ul className="m-0 flex list-none flex-col gap-3 p-0 text-card text-muted">
             {r.reasons.map((t) => (
               <li key={t} className="border-l-2 border-line-strong pl-4">
                 {t}

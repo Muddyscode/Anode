@@ -27,13 +27,13 @@ export function SiteHeader() {
         scrolled ? "ds-grain border-line" : "border-transparent bg-ground"
       }`}
     >
-      <span aria-hidden="true" className="ds-progress absolute inset-x-0 bottom-[-1px] h-px origin-left scale-x-0 bg-cobalt" />
+      <span aria-hidden="true" className="ds-progress absolute inset-x-0 bottom-[-1px] h-px origin-left scale-x-0 bg-ink" />
       <div className="mx-auto flex h-[72px] max-w-[1240px] items-center gap-2 px-4 md:px-12">
         <Link href="/" className="group mr-auto flex items-center gap-2 text-ink no-underline" aria-label="Anode home">
           <span className="transition-transform duration-500 group-hover:rotate-[-12deg]">
             <AnodeMark size={30} />
           </span>
-          <span className="hidden text-[24px] leading-none font-bold tracking-[-0.04em] sm:inline">anode</span>
+          <span className="hidden text-[24px] leading-none font-bold tracking-[-0.045em] sm:inline">anode</span>
         </Link>
         <nav aria-label="Main" className="flex items-center gap-1 md:gap-2">
           {LINKS.map((l) => {
@@ -43,7 +43,7 @@ export function SiteHeader() {
                 key={l.href}
                 href={l.href}
                 aria-current={on ? "page" : undefined}
-                className={`ds-underline relative px-2 py-2 text-[15px] font-medium no-underline md:px-3 ${on ? "text-ink" : "text-muted hover:text-ink"}`}
+                className={`ds-underline relative px-2 py-2 text-body font-medium no-underline md:px-3 ${on ? "text-ink" : "text-muted hover:text-ink"}`}
               >
                 {l.label}
               </Link>

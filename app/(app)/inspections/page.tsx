@@ -22,8 +22,8 @@ export default function Inspections() {
         <Link href={`/inspections/${i.id}`} className="flex items-center gap-4 py-4 text-ink no-underline">
           <Thumb photoId={i.photo.id} alt={`Photo of ${point}`} className="w-24 md:w-32" />
           <div className="flex min-w-0 flex-1 flex-col gap-2">
-            <span className="text-[17px] leading-[22px] font-semibold text-ink">{point}</span>
-            <span className="text-[14px] leading-[20px] text-muted">{asset} · {fmtDay(i.createdAt)}</span>
+            <span className="text-card font-medium text-ink">{point}</span>
+            <span className="text-small text-muted">{asset} · {fmtDay(i.createdAt)}</span>
             <div className="flex flex-wrap items-center gap-3">
               <SeverityTag severity={finalSeverity(i)} />
               <span className="font-mono text-readout text-muted">Ri {i.grade.gradeValue}</span>

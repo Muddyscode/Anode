@@ -76,7 +76,7 @@ export default function NewAsset() {
               </Select>
             </Field>
           </div>
-          <p className="m-0 border-l-2 border-line-strong pl-3 text-[13px] leading-[18px] text-muted">
+          <p className="m-0 border-l-2 border-line-strong pl-3 text-small text-muted">
             Phase 1 grades coated steel on ISO 4628-3. Stainless steel, cast iron and bare steel are out of scope, so they are not offered.
           </p>
         </Panel>

@@ -29,7 +29,7 @@ const TOOLS: { href: string; title: string; body: string; art: ReactNode }[] = [
       <svg viewBox="0 0 200 100" className="size-full" aria-hidden="true" preserveAspectRatio="none">
         <line x1="0" y1="78" x2="200" y2="78" stroke="var(--sev-4)" strokeWidth="1.5" strokeDasharray="4 4" vectorEffect="non-scaling-stroke" />
         <path d="M0 12 L70 26 L120 38 L200 70" fill="none" stroke="var(--line-strong)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
-        <path className="ds-tool-line" d="M0 12 L70 26 L120 38 L200 70" fill="none" stroke="var(--cobalt)" strokeWidth="3" pathLength={100} vectorEffect="non-scaling-stroke" />
+        <path className="ds-tool-line" d="M0 12 L70 26 L120 38 L200 70" fill="none" stroke="var(--ink)" strokeWidth="3" pathLength={100} vectorEffect="non-scaling-stroke" />
         {[
           [0, 12],
           [70, 26],
@@ -47,7 +47,7 @@ const TOOLS: { href: string; title: string; body: string; art: ReactNode }[] = [
     art: (
       <div className="relative h-full">
         <span className="absolute top-1/2 right-0 left-0 h-px bg-line-strong" />
-        <span className="absolute top-[calc(50%-3px)] left-[30%] h-[6px] w-[48%] origin-left rounded-sm bg-cobalt transition-transform duration-500 ease-out group-hover:scale-x-[0.6]" />
+        <span className="absolute top-[calc(50%-3px)] left-[30%] h-[6px] w-[48%] origin-left rounded-sm bg-ink transition-transform duration-500 ease-out group-hover:scale-x-[0.6]" />
         <span className="absolute top-[calc(50%-8px)] left-[30%] size-4 -translate-x-1/2 rounded-full border-2 border-ink bg-surface" />
         <span className="absolute top-[calc(50%-8px)] left-[78%] size-4 -translate-x-1/2 rounded-full border-2 border-ink bg-surface transition-[left] duration-500 ease-out group-hover:left-[58.8%]" />
       </div>
@@ -59,7 +59,7 @@ export default function Tools() {
   return (
     <main className="mx-auto flex max-w-[1240px] flex-col gap-16 px-4 pt-12 pb-32 md:px-12 md:pt-20">
       <div className="ds-enter flex max-w-[760px] flex-col gap-5">
-        <h1 className="m-0 text-balance text-[44px] leading-[46px] font-bold tracking-[-0.045em] text-ink md:text-[72px] md:leading-[72px]">Tools for the walkdown.</h1>
+        <h1 className="m-0 text-display text-ink md:text-hero">Tools for the walkdown.</h1>
         <p className={`m-0 ${LEAD} text-muted`}>
           Free calculators for the numbers a corrosion engineer reaches for between photos. They run in your browser, show their working, and cite where the method comes from.
         </p>
@@ -70,11 +70,11 @@ export default function Tools() {
             <Link href={t.href} className="ds-lift group flex h-full flex-col overflow-hidden rounded-md border border-line bg-surface text-ink no-underline">
               <div className="ds-grain h-44 border-b border-line p-6">{t.art}</div>
               <div className="flex flex-1 flex-col gap-3 p-6">
-                <h2 className="m-0 flex items-center justify-between gap-3 text-[24px] leading-[30px] font-bold tracking-[-0.025em]">
+                <h2 className="m-0 flex items-center justify-between gap-3 text-title">
                   {t.title}
                   <span className="ds-arrow text-muted" aria-hidden="true">→</span>
                 </h2>
-                <p className="m-0 text-[16px] leading-[24px] text-muted">{t.body}</p>
+                <p className="m-0 text-card text-muted">{t.body}</p>
               </div>
             </Link>
           </Reveal>
