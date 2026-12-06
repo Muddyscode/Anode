@@ -36,10 +36,10 @@ test("landing page explains the product and opens the app", async ({ page }) => 
   const errors = watchErrors(page);
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1, name: "Rust is a measurement, not a guess." })).toBeVisible();
-  await expect(page.getByRole("group", { name: /Grade Ri 4/ })).toBeVisible();
-  await expect(page.getByRole("region", { name: "Sample photos with their grades" })).toBeVisible();
+  await expect(page.getByRole("group", { name: /Grade Ri 5/ }).first()).toBeVisible();
+  await expect(page.getByRole("tablist", { name: "Steps of an inspection" }).getByRole("tab")).toHaveCount(6);
   await axe(page);
-  await page.getByRole("link", { name: "Open the app" }).click();
+  await page.getByRole("link", { name: "Try the samples" }).click();
   await expect(page).toHaveURL(/\/assets$/);
   expect(errors).toEqual([]);
 });
@@ -55,7 +55,7 @@ test("capture a sample photo, grade it, review it", async ({ page }) => {
   await page.getByRole("button", { name: "Save asset" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Pipe rack PR-2" })).toBeVisible();
 
-  await page.getByRole("link", { name: "New inspection" }).first().click();
+  await page.getByRole("link", { name: "Inspect this asset" }).click();
   await expect(page).toHaveURL(/\/capture\?asset=/);
   await page.getByLabel("Inspection point", { exact: true }).fill("Shoe 4, south");
   await page.getByRole("button", { name: "Continue" }).click();
@@ -77,7 +77,7 @@ test("capture a sample photo, grade it, review it", async ({ page }) => {
   await expect(page.getByRole("group", { name: "Grade Ri 3, 0.85 percent rusted, ISO 4628-3" })).toBeVisible();
   // Rule 5 / D2: injury risk escalates even below S3.
   await expect(page.getByRole("heading", { name: "Failure could injure someone" })).toBeVisible();
-  await expect(page.getByText("Rule-based draft")).toBeVisible();
+  await expect(page.getByText(/Explained by Rule-based draft/)).toBeVisible();
   await axe(page);
 
   await reviewAs(page);
@@ -102,6 +102,13 @@ test("sample data to a signed, verifiable PDF, then void and reissue", async ({ 
   await page.getByRole("button", { name: "Load sample data" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Tank T-04 (sample)" })).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText("S4 Critical")).toBeVisible();
+
+  // The command menu finds the asset by name.
+  await page.keyboard.press("Control+k");
+  await page.getByRole("combobox", { name: "Search actions, pages and assets" }).fill("T-04");
+  await expect(page.getByRole("option", { name: /Tank T-04 \(sample\)/ })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog", { name: "Command menu" })).toBeHidden();
   await axe(page);
 
   const links = await page.locator('a[href^="/inspections/"]').evaluateAll((as) => as.map((a) => a.getAttribute("href")!));

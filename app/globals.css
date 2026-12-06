@@ -360,3 +360,61 @@ header nav .ds-underline::after { left: 12px; right: 12px; bottom: 4px; }
   .ds-hero-photo, .ds-scan-reveal > path:first-child, .ds-corner, .ds-reading { animation: none; }
   .ds-scan { display: none; }
 }
+
+/* Primary call to action: the label rolls up to the win on hover and keyboard focus. */
+.ds-win-a, .ds-win-b { transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 300ms ease; }
+.ds-win-b { transform: translateY(110%); opacity: 0; }
+.ds-win:hover .ds-win-a, .ds-win:focus-visible .ds-win-a { transform: translateY(-110%); opacity: 0; }
+.ds-win:hover .ds-win-b, .ds-win:focus-visible .ds-win-b { transform: translateY(0); opacity: 1; }
+.ds-win:hover .ds-win-b:nth-child(2), .ds-win:focus-visible .ds-win-b:nth-child(2) { transition-delay: 60ms; }
+
+/* Command menu, menus and the phone sheet. */
+@keyframes ds-pop-in { from { opacity: 0; transform: translateY(-6px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes ds-fade-in { from { opacity: 0; } to { opacity: 1; } }
+.ds-dialog[open] { animation: ds-pop-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.ds-dialog::backdrop { background: color-mix(in srgb, var(--ink) 38%, transparent); backdrop-filter: blur(3px); animation: ds-fade-in 200ms ease-out both; }
+.ds-pop:not([hidden]) { animation: ds-pop-in 200ms cubic-bezier(0.2, 0.8, 0.2, 1) both; transform-origin: top left; }
+.ds-sheet:not([hidden]) { animation: ds-fade-in 180ms ease-out both; }
+.ds-sheet:not([hidden]) > nav > * { animation: ds-pop-in 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.ds-sheet:not([hidden]) > nav > :nth-child(2) { animation-delay: 50ms; }
+.ds-sheet:not([hidden]) > nav > :nth-child(3) { animation-delay: 100ms; }
+.ds-sheet:not([hidden]) > nav > :nth-child(4) { animation-delay: 150ms; }
+.ds-sheet:not([hidden]) > nav > :nth-child(5) { animation-delay: 200ms; }
+
+/* Accordions: the marker turns, the body rises in. */
+.ds-acc > summary { list-style: none; cursor: pointer; }
+.ds-acc > summary::-webkit-details-marker { display: none; }
+.ds-acc .ds-acc-mark { transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.ds-acc[open] .ds-acc-mark { transform: rotate(45deg); }
+.ds-acc[open] > .ds-acc-body { animation: ds-pop-in 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-win-a, .ds-win-b { transition: opacity 150ms linear; transform: none !important; }
+  .ds-dialog[open], .ds-dialog::backdrop, .ds-pop:not([hidden]), .ds-sheet:not([hidden]), .ds-sheet:not([hidden]) > nav > *, .ds-acc[open] > .ds-acc-body { animation: none; }
+  .ds-acc .ds-acc-mark { transition: none; }
+}
+
+/* The workflow loop on the landing page. */
+@keyframes ds-timer { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.ds-timer { animation-name: ds-timer; animation-timing-function: linear; animation-fill-mode: both; }
+@keyframes ds-flash-shot { 0% { opacity: 0; } 8% { opacity: 0.85; } 40%, 100% { opacity: 0; } }
+.ds-flash-shot { animation: ds-flash-shot 900ms ease-out 350ms both; }
+@keyframes ds-reticle { 0% { opacity: 0; transform: translate(-50%, -50%) scale(1.8); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0.9; transform: translate(-50%, -50%) scale(1); } }
+.ds-reticle { animation: ds-reticle 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes ds-chip-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.ds-chip-in { animation: ds-chip-in 480ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i, 0) * 140ms + 150ms) both; }
+.ds-loop-scan, .ds-loop-scan.ds-scan-reveal > path:first-child { animation-delay: 100ms !important; }
+@keyframes ds-sign { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.ds-sign { stroke-dasharray: 1; animation: ds-sign 1400ms cubic-bezier(0.45, 0, 0.3, 1) 500ms both; }
+@keyframes ds-stamp { 0% { opacity: 0; transform: scale(1.6) rotate(-8deg); } 100% { opacity: 1; transform: scale(1) rotate(0); } }
+.ds-stamp { animation: ds-stamp 420ms cubic-bezier(0.2, 0.8, 0.2, 1) 1800ms both; }
+@media (prefers-reduced-motion: reduce) {
+  .ds-flash-shot { animation: none; opacity: 0; }
+  .ds-reticle, .ds-chip-in, .ds-sign, .ds-stamp, .ds-loop-scan { animation: none; }
+  .ds-loop-scan.ds-scan { display: none; }
+  .ds-sign { stroke-dashoffset: 0; }
+}
+.ds-lift-img { transition: transform 1400ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  figure:hover .ds-lift-img { transform: scale(1.03); }
+}

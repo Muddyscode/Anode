@@ -99,6 +99,7 @@ The app works end to end in the browser, free:
 - **Explain:** Claude (`claude-opus-5-5`) when `ANTHROPIC_API_KEY` is set on the server; otherwise a rule-based draft from the same fixed library, labelled as such on every finding.
 - **Store:** everything stays on the device (IndexedDB): assets, points, photos, findings, reviews, escalations, reports and the audit log. The Supabase schema in `supabase/` is the same model for when accounts arrive.
 - **Tools:** free engineering calculators at `/tools`: rust grade explorer (the live grading rules), corrosion rate and remaining life (API 570/510 method, mm or inches), galvanic couple check (seawater series). `/methods` publishes every threshold, the model card and the limits, imported from the same code that grades.
+- **Navigation:** the work in order (Capture, Assets, Inspections, Reports) with icons, the tools folded into one labelled menu, and a command menu on ⌘K / Ctrl K that finds actions, pages, tools and your assets.
 - **Report:** a PDF built in the browser with the brand fonts, signed by the inspector, with its SHA-256 shown in the app. Signed reports are never edited; they are voided with a reason and reissued (D7).
 
 ## Stack

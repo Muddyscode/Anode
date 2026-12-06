@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { LEAD, SeverityTag } from "@/components/app/ui";
 import { Reveal } from "@/components/landing/Reveal";
+import { Accordion } from "@/components/site/Accordion";
 import { CONFIDENCE_THRESHOLDS, DEFECT_SEVERITY_FLOOR, GRADEABLE_MATERIALS, GRADING_RULES_VERSION, RI_SEVERITY, RI_UPPER_BOUND_PERCENT, STANDARD } from "@/lib/grading";
 import { DEFECT, ESCALATION, MATERIAL } from "@/lib/labels";
 import { CHECK_LIMITS } from "@/lib/vision/check";
@@ -27,12 +28,12 @@ const PIPELINE = [
 
 const SECTIONS = [
   ["pipeline", "Pipeline"],
-  ["grading", "Grading rules"],
-  ["checks", "Photo checks"],
-  ["model", "Measurement model"],
-  ["ai", "What the AI may do"],
-  ["escalation", "Escalation"],
-  ["records", "Records"],
+  ["checks", "1. Photo checks"],
+  ["model", "2. Measurement"],
+  ["grading", "3. Grading rules"],
+  ["ai", "4. What the AI may do"],
+  ["escalation", "5. Escalation"],
+  ["records", "6. Review and records"],
   ["limits", "Limits"],
 ] as const;
 
@@ -96,6 +97,80 @@ export default function Methods() {
             </P>
           </Section>
 
+          <Section id="checks" title="Photo checks">
+            <P>Run on the device before anything is measured. A photo that fails is refused with a retake tip.</P>
+            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Photo checks">
+              <table className="w-full min-w-[520px] border-collapse text-body text-ink">
+                <thead>
+                  <tr>
+                    <th className={TH}>Check</th>
+                    <th className={TH}>Metric</th>
+                    <th className={TH}>Pass</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td className={TD}>Focus</td><td className={TD}>Variance of the Laplacian, grey 0 to 255</td><td className={`${TD} font-mono`}>≥ {CHECK_LIMITS.focusMin}</td></tr>
+                  <tr><td className={TD}>Lighting</td><td className={TD}>Mean brightness, 0 to 255</td><td className={`${TD} font-mono`}>{CHECK_LIMITS.brightnessMin} to {CHECK_LIMITS.brightnessMax}</td></tr>
+                  <tr><td className={TD}>Glare</td><td className={TD}>Share of near-white, unsaturated pixels</td><td className={`${TD} font-mono`}>≤ {CHECK_LIMITS.glareMax * 100}%</td></tr>
+                  <tr><td className={TD}>Scale</td><td className={TD}>Ruler or tape in frame, declared by the inspector</td><td className={`${TD} font-mono`}>Required</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </Section>
+
+          <Section id="model" title="Measurement">
+            <P>
+              Today the app runs <strong>{BASELINE.modelName} {BASELINE.modelVersion}</strong>, a transparent colour baseline: it scores each pixel for rust colour on painted steel (red-dominant, orange to brown hue, saturated), cleans the mask with morphological opening and closing, and traces the outline. It is a stand-in for a trained segmentation model, which replaces it behind the same contract.
+            </P>
+            <Accordion
+              items={[
+                {
+                  title: "Checked against labelled samples",
+                  body: (
+                    <div className="flex flex-col gap-6">
+            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Baseline against samples">
+              <table className="w-full min-w-[520px] border-collapse text-body text-ink">
+                <caption className="sr-only">Baseline against labelled samples</caption>
+                <thead>
+                  <tr>
+                    <th className={TH}>Sample</th>
+                    <th className={TH}>Labelled</th>
+                    <th className={TH}>Measured</th>
+                    <th className={TH}>Grade</th>
+                  </tr>
+                </thead>
+                <tbody className="font-mono">
+                  {Object.entries(T).map(([k, v]) => (
+                    <tr key={k}>
+                      <td className={TD}>{k.replace("sample-", "")}</td>
+                      <td className={TD}>{v.toFixed(2)}%</td>
+                      <td className={TD}>{S[k]!.percentAreaRusted.toFixed(2)}%</td>
+                      <td className={TD}>Ri {S[k]!.gradeValue}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="m-0">
+              Be clear about what that table is: <strong>three synthetic samples, checked in CI</strong> (within 1.5 points and the same Ri). It proves the code is wired correctly. It is not field validation. Real photos with mill scale, red primer, staining or shadows will fool a colour rule, which is why low confidence escalates and every finding is reviewed by a person.
+            </p>
+                    </div>
+                  ),
+                },
+                {
+                  title: "On real photos",
+                  body: (
+                    <div className="flex flex-col gap-4">
+                      <p className="m-0">
+                        On the torn-paint plate in the landing hero it measures <strong className="font-medium text-ink">{S["paint-loss"]!.percentAreaRusted.toFixed(2)}%</strong> (Ri {S["paint-loss"]!.gradeValue}) and the outline follows the paint edge. On a site photo of a rusting roller shutter it misses the dull brown rust and picks up wet ground, and on a pipe against sandstone it takes the stone for rust. That is the honest state of a colour rule, and the reason it is named on every finding.
+                      </p>
+                    </div>
+                  ),
+                },
+              ]}
+            />
+          </Section>
+
           <Section id="grading" title="Grading rules">
             <P>
               ISO 4628-3 gives a typical rusted area per grade. A measurement gets the <strong>lowest grade whose published area is at or above it</strong>, so Anode rounds up and never under-grades. The standard is cited, not reproduced.
@@ -127,7 +202,12 @@ export default function Methods() {
                 </tbody>
               </table>
             </div>
-            <div className="grid gap-10 md:grid-cols-2">
+            <Accordion
+              items={[
+                {
+                  title: "Defect floors and confidence",
+                  body: (
+<div className="grid gap-10 md:grid-cols-2">
               <div className="flex flex-col gap-4">
                 <h3 className="m-0 text-title text-ink">Defect floors</h3>
                 <table className="w-full border-collapse text-body text-ink">
@@ -154,62 +234,13 @@ export default function Methods() {
                 </table>
               </div>
             </div>
+                  ),
+                },
+              ]}
+            />
             <P>
               Scope: coated {GRADEABLE_MATERIALS.map((m) => MATERIAL[m as keyof typeof MATERIAL]?.toLowerCase() ?? m).join(", ")}. Anything else is refused before measuring. Try the rules live in the{" "}
               <a href="/tools/rust-grade" className="text-link underline underline-offset-4">rust grade explorer</a>, or read <a href={`${REPO}/lib/grading/rules.ts`} className="text-link underline underline-offset-4">rules.ts</a>.
-            </P>
-          </Section>
-
-          <Section id="checks" title="Photo checks">
-            <P>Run on the device before anything is measured. A photo that fails is refused with a retake tip.</P>
-            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Photo checks">
-              <table className="w-full min-w-[520px] border-collapse text-body text-ink">
-                <thead>
-                  <tr>
-                    <th className={TH}>Check</th>
-                    <th className={TH}>Metric</th>
-                    <th className={TH}>Pass</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><td className={TD}>Focus</td><td className={TD}>Variance of the Laplacian, grey 0 to 255</td><td className={`${TD} font-mono`}>≥ {CHECK_LIMITS.focusMin}</td></tr>
-                  <tr><td className={TD}>Lighting</td><td className={TD}>Mean brightness, 0 to 255</td><td className={`${TD} font-mono`}>{CHECK_LIMITS.brightnessMin} to {CHECK_LIMITS.brightnessMax}</td></tr>
-                  <tr><td className={TD}>Glare</td><td className={TD}>Share of near-white, unsaturated pixels</td><td className={`${TD} font-mono`}>≤ {CHECK_LIMITS.glareMax * 100}%</td></tr>
-                  <tr><td className={TD}>Scale</td><td className={TD}>Ruler or tape in frame, declared by the inspector</td><td className={`${TD} font-mono`}>Required</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </Section>
-
-          <Section id="model" title="Measurement model">
-            <P>
-              Today the app runs <strong>{BASELINE.modelName} {BASELINE.modelVersion}</strong>, a transparent colour baseline: it scores each pixel for rust colour on painted steel (red-dominant, orange to brown hue, saturated), cleans the mask with morphological opening and closing, and traces the outline. It is a stand-in for a trained segmentation model, which replaces it behind the same contract.
-            </P>
-            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Baseline against samples">
-              <table className="w-full min-w-[520px] border-collapse text-body text-ink">
-                <caption className="sr-only">Baseline against labelled samples</caption>
-                <thead>
-                  <tr>
-                    <th className={TH}>Sample</th>
-                    <th className={TH}>Labelled</th>
-                    <th className={TH}>Measured</th>
-                    <th className={TH}>Grade</th>
-                  </tr>
-                </thead>
-                <tbody className="font-mono">
-                  {Object.entries(T).map(([k, v]) => (
-                    <tr key={k}>
-                      <td className={TD}>{k.replace("sample-", "")}</td>
-                      <td className={TD}>{v.toFixed(2)}%</td>
-                      <td className={TD}>{S[k]!.percentAreaRusted.toFixed(2)}%</td>
-                      <td className={TD}>Ri {S[k]!.gradeValue}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <P>
-              Be clear about what that table is: <strong>three synthetic samples, checked in CI</strong> (within 1.5 points and the same Ri). It proves the code is wired correctly. It is not field validation. Real photos with mill scale, red primer, staining or shadows will fool a colour rule, which is why low confidence escalates and every finding is reviewed by a person.
             </P>
           </Section>
 
@@ -232,17 +263,10 @@ export default function Methods() {
 
           <Section id="escalation" title="Escalation">
             <P>A finding goes to a qualified person, and the report cannot be signed until someone named acknowledges it, when:</P>
-            <ul className="m-0 grid list-none gap-px overflow-hidden rounded-md border border-line bg-line p-0 md:grid-cols-2">
-              {Object.values(ESCALATION).map((e) => (
-                <li key={e.title} className="flex flex-col gap-2 bg-surface p-6">
-                  <h3 className="m-0 text-title text-ink">{e.title}</h3>
-                  <p className="m-0 text-card text-muted">{e.body}</p>
-                </li>
-              ))}
-            </ul>
+            <Accordion className="max-w-[820px]" items={Object.values(ESCALATION).map((e) => ({ title: e.title, body: e.body }))} />
           </Section>
 
-          <Section id="records" title="Records">
+          <Section id="records" title="Review and records">
             <P>
               Every finding stores the model name and version, the rules version and the standard edition that produced it. Every review, acknowledgement, signature and void is an audit event with a name and a time. A signed PDF carries its <strong>SHA-256</strong>; anyone can hash the file and compare. Signed reports are never edited: they are voided with a reason and reissued.
             </P>

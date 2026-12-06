@@ -5,6 +5,7 @@ import { useParams, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Button, Nameplate, PhotoFrame, SEVERITIES, SEVERITY, SeverityGauge, SeverityMarker, type Severity } from "@/components/ds";
 import { Shell } from "@/components/app/Shell";
+import { Accordion } from "@/components/site/Accordion";
 import { Choice, ErrorLine, Field, LEAD, LinkButton, PageHead, Panel, Readout, Rule, StatusTag, TextArea, TextInput, fmtDate } from "@/components/app/ui";
 import { DEFECT, ESCALATION, SCALE } from "@/lib/labels";
 import { QUESTIONS, mechanismName, recommendationText } from "@/lib/library";
@@ -22,6 +23,17 @@ import {
   type EscalationState,
   type Inspection,
 } from "@/lib/store/model";
+
+const ANSWER_LABEL: Record<string, string> = {
+  exposure: "Exposure",
+  coating_condition: "Coating",
+  standing_water: "Standing water",
+  crevice_present: "At a joint or crevice",
+  dissimilar_metal_contact: "Touching another metal",
+  deposits_present: "Deposits",
+  possible_staining_source: "Possible staining",
+  years_since_coating: "Years since coating",
+};
 
 function answerText(v: Inspection["answers"][number]["value"]) {
   if (v === true) return "Yes";
@@ -269,6 +281,9 @@ export function InspectionView() {
       <section aria-labelledby="summary" className="flex flex-col gap-4">
         <Rule id="summary">What Anode sees</Rule>
         <p className={`m-0 max-w-[760px] ${LEAD} text-ink`}>{finalSummary(i)}</p>
+        <p className="m-0 text-small text-muted">
+          Explained by {i.explanation.source === "claude" ? (i.explanation.model ?? "Claude") : "Rule-based draft"}. The grade comes from the rules, never from the explanation.
+        </p>
         {i.explanation.possibleStaining && (
           <p className="m-0 max-w-[760px] border-l-2 border-sev-2 pl-3 text-body text-ink">Some marks may be staining rather than rust. Wipe and scrape before acting on the grade.</p>
         )}
@@ -311,31 +326,45 @@ export function InspectionView() {
         </section>
       </div>
 
-      <section aria-labelledby="record" className="flex flex-col gap-4">
-        <Rule id="record">Record</Rule>
-        <dl className="m-0 grid grid-cols-2 gap-5 md:grid-cols-4">
-          <Readout label="Standard" value={`${STANDARD.code}:${STANDARD.edition}`} />
-          <Readout label="Measured by" value={`${i.measurement.modelName} ${i.measurement.modelVersion}`} />
-          <Readout label="Model confidence" value={`${(i.measurement.modelConfidence * 100).toFixed(1)}%`} />
-          <Readout label="Explained by" value={i.explanation.source === "claude" ? (i.explanation.model ?? "Claude") : "Rule-based draft"} />
-          <Readout label="Grading rules" value={i.grade.gradingRulesVersion} />
-          <Readout label="Remaining life" value="Needs thickness data" />
-          {i.answers.map((a) => (
-            <Readout key={a.answerId} label={QUESTIONS.find((q) => q.key === a.questionKey)?.key.replaceAll("_", " ") ?? a.questionKey} value={answerText(a.value)} />
-          ))}
-        </dl>
-        {history.length > 0 && (
-          <ol className="m-0 flex list-none flex-col gap-2 border-t border-line p-0 pt-4">
-            {history.map((h) => (
-              <li key={h.id} className="flex flex-wrap gap-x-4 text-small">
-                <span className="font-mono text-muted">{fmtDate(h.at)}</span>
-                <span className="text-ink">{h.action.replaceAll("_", " ")}</span>
-                <span className="text-muted">{h.detail}</span>
-              </li>
-            ))}
-          </ol>
-        )}
-      </section>
+      <Accordion
+        items={[
+          {
+            title: "Your answers",
+            body: (
+              <dl className="m-0 grid grid-cols-2 gap-5 md:grid-cols-4">
+                {i.answers.map((a) => (
+                  <Readout key={a.answerId} label={ANSWER_LABEL[a.questionKey] ?? a.questionKey.replaceAll("_", " ")} value={answerText(a.value)} />
+                ))}
+              </dl>
+            ),
+          },
+          {
+            title: "Record and audit trail",
+            body: (
+              <div className="flex flex-col gap-5">
+                <dl className="m-0 grid grid-cols-2 gap-5 md:grid-cols-4">
+                  <Readout label="Standard" value={`${STANDARD.code}:${STANDARD.edition}`} />
+                  <Readout label="Measured by" value={`${i.measurement.modelName} ${i.measurement.modelVersion}`} />
+                  <Readout label="Model confidence" value={`${(i.measurement.modelConfidence * 100).toFixed(1)}%`} />
+                  <Readout label="Grading rules" value={i.grade.gradingRulesVersion} />
+                  <Readout label="Remaining life" value="Needs thickness data" />
+                </dl>
+                {history.length > 0 && (
+                  <ol className="m-0 flex list-none flex-col gap-2 border-t border-line p-0 pt-4">
+                    {history.map((h) => (
+                      <li key={h.id} className="flex flex-wrap gap-x-4 text-small">
+                        <span className="font-mono text-muted">{fmtDate(h.at)}</span>
+                        <span className="text-ink">{h.action.replaceAll("_", " ")}</span>
+                        <span className="text-muted">{h.detail}</span>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+              </div>
+            ),
+          },
+        ]}
+      />
     </Shell>
   );
 }

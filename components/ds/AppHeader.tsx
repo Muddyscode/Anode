@@ -1,5 +1,7 @@
 "use client";
 
+import type { ReactNode } from "react";
+import { Icon, type IconName } from "@/components/site/Icon";
 import { AnodeMark } from "./AnodeMark";
 import { Button } from "./Button";
 
@@ -17,15 +19,18 @@ export interface AppHeaderProps {
   homeHref?: string;
   onNewInspection?: () => void;
   onAccount?: () => void;
-  /** Desktop search: called with the query on submit. */
-  onSearch?: (query: string) => void;
+  /** The small search widget (opens the command menu). Shown on phone and desktop. */
+  search?: ReactNode;
+  /** Folded menus after the section links (the Tools menu). */
+  menu?: ReactNode;
+  /** Replaces the default New inspection button. */
+  action?: ReactNode;
 }
 
-const NAV: { key: Section; label: string; href: string }[] = [
-  { key: "assets", label: "Assets", href: "/assets" },
-  { key: "inspections", label: "Inspections", href: "/inspections" },
-  { key: "reports", label: "Reports", href: "/reports" },
-  { key: "tools", label: "Tools", href: "/tools" },
+const NAV: { key: Section; label: string; href: string; icon: IconName }[] = [
+  { key: "assets", label: "Assets", href: "/assets", icon: "asset" },
+  { key: "inspections", label: "Inspections", href: "/inspections", icon: "inspection" },
+  { key: "reports", label: "Reports", href: "/reports", icon: "report" },
 ];
 
 function AccountPlate({ initials, onAccount }: { initials: string; onAccount?: (() => void) | undefined }) {
@@ -44,9 +49,9 @@ function AccountPlate({ initials, onAccount }: { initials: string; onAccount?: (
 /**
  * Header on panel with brushed grain, 1px line bottom edge, 56px tall.
  * Phone: mark, breadcrumb, save status, account plate.
- * Desktop (container 768px and wider): mark and wordmark, Assets / Inspections / Reports, search, New inspection, save status, account.
+ * Desktop (container 768px and wider): mark and wordmark, Assets / Inspections / Reports with icons, the Tools menu, search, New inspection, save status, account.
  */
-export function AppHeader({ breadcrumb, saveStatus, initials, current, homeHref = "/", onNewInspection, onAccount, onSearch }: AppHeaderProps) {
+export function AppHeader({ breadcrumb, saveStatus, initials, current, homeHref = "/", onNewInspection, onAccount, search, menu, action }: AppHeaderProps) {
   const parents = breadcrumb.slice(0, -1);
   const here = breadcrumb.at(-1) ?? "";
   return (
@@ -69,38 +74,24 @@ export function AppHeader({ breadcrumb, saveStatus, initials, current, homeHref 
         </div>
       </nav>
 
-      {/* Desktop: sections, search and the primary action. */}
-      <nav aria-label="Main" className="hidden flex-1 items-center gap-6 @3xl:flex">
+      {/* Desktop: the work in order, the folded tools menu, search and the primary action. */}
+      <nav aria-label="Main" className="hidden flex-1 items-center gap-1 @3xl:flex">
         {NAV.map((item) => (
           <a
             key={item.key}
             href={item.href}
             aria-current={current === item.key ? "page" : undefined}
-            className={`font-mono text-label uppercase no-underline ${current === item.key ? "text-ink" : "text-muted"}`}
+            className={`flex h-10 items-center gap-2 rounded-md px-3 text-body font-medium no-underline transition-colors hover:bg-panel hover:text-ink ${current === item.key ? "bg-panel text-ink" : "text-muted"}`}
           >
+            <Icon name={item.icon} size={18} />
             {item.label}
           </a>
         ))}
-        <form
-          role="search"
-          className="ml-auto"
-          onSubmit={(e) => {
-            e.preventDefault();
-            const q = new FormData(e.currentTarget).get("q");
-            onSearch?.(typeof q === "string" ? q.trim() : "");
-          }}
-        >
-          <label className="sr-only" htmlFor="app-search">Search assets and inspections</label>
-          <input
-            id="app-search"
-            name="q"
-            type="search"
-            placeholder="Search"
-            className="h-10 w-56 rounded-md border-[1.5px] border-line-strong bg-surface px-3 text-body text-ink placeholder:text-muted"
-          />
-        </form>
-        <Button onClick={onNewInspection}>New inspection</Button>
+        {menu}
+        <span className="ml-auto" />
       </nav>
+      {search}
+      <span className="hidden @3xl:inline-flex">{action ?? <Button onClick={onNewInspection}>New inspection</Button>}</span>
 
       <span key={saveStatus} className="ds-flash shrink-0 font-mono text-[11px] tracking-[0.08em] text-muted" role="status">
         {saveStatus}

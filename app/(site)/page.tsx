@@ -1,12 +1,15 @@
 import Link from "next/link";
-import { PhotoFrame, SeverityMarker } from "@/components/ds";
 import { HeroStage } from "@/components/landing/HeroStage";
-import { Reveal } from "@/components/landing/Reveal";
-import { Carousel } from "@/components/landing/Carousel";
 import { Preloader } from "@/components/landing/Preloader";
+import { Reveal } from "@/components/landing/Reveal";
+import { WorkflowLoop } from "@/components/landing/WorkflowLoop";
+import { Accordion } from "@/components/site/Accordion";
+import { Icon } from "@/components/site/Icon";
+import { WinLink } from "@/components/site/WinLink";
+import { TOOL_GROUPS } from "@/lib/nav";
 import samples from "@/lib/vision/samples.json";
 
-type Sample = {
+type Measured = {
   src: string;
   widthPx: number;
   heightPx: number;
@@ -16,47 +19,36 @@ type Sample = {
   severity: "S1" | "S2" | "S3" | "S4";
   confidence: "low" | "medium" | "high";
 };
-const S = samples as unknown as Record<"sample-light" | "sample-moderate" | "sample-severe", Sample>;
-const hero = S["sample-moderate"];
+const PAINT_LOSS = (samples as unknown as Record<string, Measured>)["paint-loss"]!;
+const PAINT_LOSS_ALT = "Steel plate where blue paint has torn away, the rust around it traced in white";
 
 const LEAD = "text-lead";
 const H2 = "m-0 text-headline text-ink md:text-display";
-
-
-function Cta({ href, children, secondary = false }: { href: string; children: React.ReactNode; secondary?: boolean }) {
-  return (
-    <Link
-      href={href}
-      className={`ds-press inline-flex h-12 items-center gap-2 rounded-md px-[22px] font-sans text-card font-medium whitespace-nowrap no-underline ${
-        secondary ? "border-[1.5px] border-line-strong font-medium text-ink hover:border-ink" : "bg-cobalt text-on-cobalt"
-      }`}
-    >
-      {children}
-    </Link>
-  );
-}
-
-const STEPS = [
-  { n: "01", title: "Measure", body: "A vision model outlines every corroded patch and reports the percent of area rusted, with how sure it is." },
-  { n: "02", title: "Grade", body: "Plain, tested rules turn that number into an ISO 4628-3 grade and a severity from S1 to S4. Same photo, same grade, every time." },
-  { n: "03", title: "Explain", body: "Claude ranks the likely mechanisms from the photo and your answers, and picks next steps from a fixed library. It cannot touch the grade." },
-];
-
-const ENGINEERING = [
-  ["/tools/rust-grade", "Rust grade explorer", "Slide the rusted area and watch Ri, severity and escalations move, on the app's own rules."],
-  ["/tools/remaining-life", "Remaining life", "Corrosion rates and the next inspection date from thickness readings, in mm or inches."],
-  ["/tools/galvanic", "Galvanic couple check", "Which metal corrodes in a dissimilar joint, by how much, and what the area ratio does."],
-  ["/methods", "Methods and limits", "Every threshold, the model card, what the AI may and may not do, and what Anode cannot see."],
-] as const;
+const SECTION = "mx-auto max-w-[1240px] px-4 py-24 md:px-12 md:py-32";
 
 const ESCALATES = [
-  ["Low confidence", "never produces a cosmetic verdict. It raises the severity one step instead."],
-  ["Critical findings", "always go to a qualified inspector before anyone acts."],
-  ["Injury risk", "sends even a cosmetic finding to a human."],
-  ["Insulation", "hides the steel, so corrosion under it is always flagged."],
-  ["Pitting on pressure equipment", "needs thickness readings and an inspector's judgement."],
-  ["Possible cracks", "are never graded from a photo."],
-];
+  ["Low confidence", "Never produces a cosmetic verdict. The severity goes up one step instead, and a person looks."],
+  ["Critical findings", "Always go to a qualified inspector before anyone acts on them."],
+  ["Injury risk", "If a failure could hurt someone, even a cosmetic finding is sent to a human."],
+  ["Insulation", "Hides the steel, so corrosion under insulation is always flagged for a strip-and-look."],
+  ["Pitting on pressure equipment", "Needs thickness readings and an inspector’s judgement, not a photo."],
+  ["Possible cracks", "Are never graded from a photo. Anode asks for dye-penetrant or magnetic-particle testing."],
+] as const;
+
+const FAQ = [
+  ["Does Anode replace the inspector?", "No. It screens and drafts. A qualified inspector reviews every finding, acknowledges every escalation and signs the report. Anode never certifies an asset as safe."],
+  ["Which standard does it grade against?", "ISO 4628-3, the European rust scale Ri 0 to Ri 5, from the measured percent of area rusted. The standard is cited, not reproduced; the cut-offs and their sources are on the methods page."],
+  ["Where do my photos and reports go?", "They stay in your browser, on your device. If the Claude explain step is switched on, the photo is sent once to write the explanation and is not stored on a server."],
+  ["How accurate is the measurement today?", "Today it runs a transparent colour rule, named on every finding, until the trained model is deployed. It can over-read red-brown paint and staining, which is why the app asks about staining and why every finding is reviewed."],
+  ["What can it not see?", "Pit depth, wall loss, cracks and anything under insulation or deposits. When the decision needs those, Anode says so and points to the right measurement."],
+  ["What does it cost?", "The app and the engineering tools are free. The only paid service behind it is the AI that writes the explanation, and without it you still get a rule-based draft."],
+] as const;
+
+const FACTS = [
+  ["capture", "Phone or desktop", "Capture on site, review at your desk. It runs in the browser."],
+  ["asset", "Stays on your device", "Assets, photos and reports are stored locally. No account to make."],
+  ["report", "Signed, then frozen", "Every PDF carries its fingerprint. Changes mean void and reissue."],
+] as const;
 
 export default function Landing() {
   return (
@@ -64,7 +56,8 @@ export default function Landing() {
       <Preloader />
 
       <main>
-        <HeroStage photo={{ ...hero, alt: "Painted steel with a rust patch, its outline traced in white" }}>
+        {/* 1. What it is, and the one thing to do. */}
+        <HeroStage photo={{ ...PAINT_LOSS, alt: PAINT_LOSS_ALT }}>
           <h1 className="ds-rise m-0 max-w-[620px] text-display text-ink md:text-hero" style={{ ["--i" as string]: 0 }}>
             Rust is a measurement, not a guess.
           </h1>
@@ -72,90 +65,119 @@ export default function Landing() {
             Photograph corroded coated steel. Anode outlines the rust, grades it against ISO 4628-3 and drafts the report. A qualified inspector signs it.
           </p>
           <div className="ds-rise flex flex-wrap justify-center gap-3 lg:justify-start" style={{ ["--i" as string]: 2 }}>
-            <Cta href="/capture">
-              Start an inspection <span className="ds-arrow" aria-hidden="true">→</span>
-            </Cta>
-            <Cta href="/assets" secondary>Try the samples</Cta>
+            <WinLink href="/capture" label="Start an inspection" win="One photo to a grade" />
+            <Link
+              href="/assets"
+              className="ds-press inline-flex h-12 items-center gap-2 rounded-md border-[1.5px] border-line-strong px-[22px] text-card font-medium whitespace-nowrap text-ink no-underline hover:border-ink"
+            >
+              Try the samples
+            </Link>
           </div>
         </HeroStage>
 
-        <section id="how" aria-labelledby="how-title" className="mx-auto flex max-w-[1240px] scroll-mt-8 flex-col gap-12 px-4 py-24 md:px-12 md:py-32">
-          <Reveal as="h2" id="how-title" className={`${H2} max-w-[760px]`}>
-            The AI is split in three, so each part can be checked on its own.
+        {/* 2. How it works, in the order it runs. */}
+        <section id="how" aria-labelledby="how-title" className={`${SECTION} flex scroll-mt-20 flex-col gap-12 md:gap-16`}>
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <Reveal as="h2" id="how-title" className={`${H2} max-w-[700px]`}>
+              From photo to signed report, in six steps.
+            </Reveal>
+            <Reveal as="p" index={1} className={`m-0 max-w-[400px] ${LEAD} text-muted`}>
+              The AI is split so each part can be checked on its own. Rules grade; people sign.
+            </Reveal>
+          </div>
+          <Reveal>
+            <WorkflowLoop photo={{ ...PAINT_LOSS, alt: "The same rusted plate, shown at each step of an inspection" }} />
           </Reveal>
-          <ol className="m-0 grid list-none gap-12 p-0 md:grid-cols-3">
-            {STEPS.map((s, i) => (
-              <Reveal as="li" key={s.n} index={i} className="flex flex-col gap-4 border-t-2 border-ink pt-6">
-                <h3 className="m-0 text-headline text-ink">{s.title}</h3>
-                <p className={`m-0 ${LEAD} text-muted`}>{s.body}</p>
-              </Reveal>
-            ))}
-          </ol>
         </section>
 
-        <section aria-labelledby="samples-title" className="flex flex-col gap-12 py-24 md:py-32">
-          <div className="mx-auto flex w-full max-w-[1240px] flex-wrap items-end justify-between gap-6 px-4 md:px-12">
-            <Reveal as="h2" id="samples-title" className={`${H2} max-w-[620px]`}>Same rules, every photo.</Reveal>
-            <Reveal as="p" index={1} className={`m-0 max-w-[420px] ${LEAD} text-muted`}>Three sample surfaces, measured and graded live by the app. Drag to compare.</Reveal>
-          </div>
-          <div className="pl-4 md:pl-[max(48px,calc((100vw-1240px)/2+48px))]">
-            <Carousel label="Sample photos with their grades">
-              {(["sample-light", "sample-moderate", "sample-severe"] as const).map((k) => {
-                const s = S[k];
-                return (
-                  <article key={k} className="flex w-[84vw] shrink-0 snap-start flex-col gap-4 select-none md:w-[600px]">
-                    <PhotoFrame src={s.src} alt={`Sample surface graded Ri ${s.gradeValue}`} widthPx={s.widthPx} heightPx={s.heightPx} outline={s.outline.coordinates} state="measured" caption={`Ri ${s.gradeValue} / ${s.percentAreaRusted.toFixed(2)}% rusted`} />
-                    <SeverityMarker severity={s.severity} animate={false} />
-                  </article>
-                );
-              })}
-            </Carousel>
-          </div>
-        </section>
-
-        <section aria-labelledby="esc-title" className="mx-auto grid max-w-[1240px] gap-12 px-4 py-24 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] md:px-12 md:py-32">
+        {/* 3. Where it stops and hands over. */}
+        <section aria-labelledby="esc-title" className={`${SECTION} grid gap-12 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-16`}>
           <Reveal className="flex flex-col gap-6 md:sticky md:top-28 md:self-start">
-            <h2 id="esc-title" className={H2}>It escalates instead of guessing.</h2>
-            <p className={`m-0 ${LEAD} text-muted`}>
-              Anode never certifies an asset as safe. When the photo cannot carry the decision, the finding goes to a person, and the report records who acknowledged it.
-            </p>
+            <figure className="m-0 flex flex-col gap-3">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-panel">
+                {/* eslint-disable-next-line @next/next/no-img-element -- fixed editorial photo */}
+                <img src="/photos/standpipe.jpg" alt="A heavily rusted bare steel standpipe against a stone wall, among ferns" loading="lazy" className="ds-lift-img absolute inset-0 size-full object-cover" />
+              </div>
+              <figcaption className="text-small text-muted">Bare, pitted pipe: a photo can show it, only a gauge can size it.</figcaption>
+            </figure>
           </Reveal>
-          <ul className="m-0 flex list-none flex-col p-0">
-            {ESCALATES.map(([t, b], i) => (
-              <Reveal as="li" key={t} index={i % 3} className="flex flex-col gap-1 border-t border-line py-6 first:border-t-0 first:pt-0 md:flex-row md:gap-6">
-                <span className="shrink-0 text-title text-ink md:w-[260px] md:pt-[1px]">{t}</span>
-                <span className={`${LEAD} text-muted`}>{b}</span>
-              </Reveal>
-            ))}
-          </ul>
+          <div className="flex flex-col gap-8">
+            <Reveal className="flex flex-col gap-6">
+              <h2 id="esc-title" className={H2}>It escalates instead of guessing.</h2>
+              <p className={`m-0 ${LEAD} text-muted`}>
+                Anode never certifies an asset as safe. When the photo cannot carry the decision, the finding goes to a person, and the report records who acknowledged it.
+              </p>
+            </Reveal>
+            <Reveal index={1}>
+              <Accordion items={ESCALATES.map(([t, b], i) => ({ title: t, body: b, open: i === 0 }))} />
+            </Reveal>
+          </div>
         </section>
 
-        <section aria-labelledby="tools-title" className="mx-auto flex max-w-[1240px] flex-col gap-12 px-4 py-24 md:px-12 md:py-32">
+        {/* 4. Where it is used. */}
+        <section aria-labelledby="field-title" className="py-24 md:py-32">
+          <div className="mx-auto flex max-w-[1240px] flex-col gap-12 px-4 md:px-12">
+            <Reveal as="h2" id="field-title" className={`${H2} max-w-[720px]`}>Made for the site walk, not the lab.</Reveal>
+            <Reveal as="figure" className="m-0 flex flex-col gap-3">
+              <div className="relative aspect-[16/9] overflow-hidden rounded-md bg-panel md:aspect-[960/443]">
+                {/* eslint-disable-next-line @next/next/no-img-element -- fixed editorial photo */}
+                <img src="/photos/roller-shutter.jpg" alt="A rusting blue roller shutter on a coastal building, with two yellow rules standing in front of it for scale" loading="lazy" className="ds-lift-img absolute inset-0 size-full object-cover" />
+              </div>
+              <figcaption className="text-small text-muted">A coastal roller shutter with two rules in frame: the scale reference Anode asks for.</figcaption>
+            </Reveal>
+            <ul className="m-0 grid list-none gap-8 p-0 md:grid-cols-3">
+              {FACTS.map(([icon, t, b], i) => (
+                <Reveal as="li" key={t} index={i} className="flex flex-col gap-3">
+                  <span className="flex size-10 items-center justify-center rounded-md border border-line text-ink">
+                    <Icon name={icon} size={20} />
+                  </span>
+                  <h3 className="m-0 text-title text-ink">{t}</h3>
+                  <p className="m-0 text-card text-muted">{b}</p>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* 5. The free tools around it. */}
+        <section aria-labelledby="tools-title" className={`${SECTION} flex flex-col gap-12`}>
           <div className="flex flex-wrap items-end justify-between gap-6">
             <Reveal as="h2" id="tools-title" className={`${H2} max-w-[680px]`}>Built for the people who sign.</Reveal>
-            <Reveal as="p" index={1} className={`m-0 max-w-[440px] ${LEAD} text-muted`}>Free engineering tools and a methods page with every threshold the app uses. No black box.</Reveal>
+            <Reveal as="p" index={1} className={`m-0 max-w-[440px] ${LEAD} text-muted`}>Free engineering tools, and every threshold the app uses in the open.</Reveal>
           </div>
           <ul className="m-0 grid list-none gap-px overflow-hidden rounded-md border border-line bg-line p-0 md:grid-cols-2">
-            {ENGINEERING.map(([href, t, b], i) => (
-              <Reveal as="li" key={href} index={i % 2} className="bg-surface">
-                <Link href={href} className="group flex h-full flex-col gap-3 p-6 text-ink no-underline transition-colors duration-300 hover:bg-panel md:p-8">
-                  <span className="flex items-center justify-between gap-4 text-title">
-                    {t}
-                    <span aria-hidden="true" className="text-muted transition-transform duration-300 group-hover:translate-x-1 group-hover:text-ink">→</span>
+            {TOOL_GROUPS.flatMap((g) => g.items).map((t, i) => (
+              <Reveal as="li" key={t.href} index={i % 2} className="bg-surface">
+                <Link href={t.href} className="group flex h-full items-start gap-4 p-6 text-ink no-underline transition-colors duration-300 hover:bg-panel md:p-8">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-md border border-line transition-colors group-hover:border-line-strong">
+                    <Icon name={t.icon} size={20} />
                   </span>
-                  <span className="text-card text-muted">{b}</span>
+                  <span className="flex flex-1 flex-col gap-2">
+                    <span className="flex items-center justify-between gap-4 text-title">
+                      {t.label}
+                      <Icon name="arrow" size={18} className="text-muted transition-transform duration-300 group-hover:translate-x-1 group-hover:text-ink" />
+                    </span>
+                    <span className="text-card text-muted">{t.hint}</span>
+                  </span>
                 </Link>
               </Reveal>
             ))}
           </ul>
         </section>
 
+        {/* 6. What people ask, folded away. */}
+        <section aria-labelledby="faq-title" className={`${SECTION} grid gap-12 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-16`}>
+          <Reveal as="h2" id="faq-title" className={`${H2} md:sticky md:top-28 md:self-start`}>Questions inspectors ask.</Reveal>
+          <Reveal index={1}>
+            <Accordion items={FAQ.map(([t, b]) => ({ title: t, body: b }))} />
+          </Reveal>
+        </section>
+
+        {/* 7. Do it. */}
         <section className="mx-auto flex max-w-[960px] flex-col items-center gap-8 px-4 py-24 text-center md:py-32">
           <h2 className={H2}>Grade your first photo in a minute.</h2>
           <p className={`m-0 max-w-[560px] ${LEAD} text-muted`}>Free, in the browser, and everything stays on your device. Pit depth and wall loss still need a gauge: Anode will tell you when.</p>
-          <Cta href="/capture">
-            Start an inspection <span className="ds-arrow" aria-hidden="true">→</span>
-          </Cta>
+          <WinLink href="/capture" label="Start an inspection" win="One photo to a grade" />
         </section>
       </main>
     </>

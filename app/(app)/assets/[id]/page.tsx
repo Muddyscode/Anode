@@ -34,7 +34,7 @@ export default function AssetPage() {
   return (
     <Shell breadcrumb={["Assets", asset.name]} current="assets">
       <PageHead title={asset.name} lead={`${ASSET_TYPE[asset.assetType]}${asset.location ? `, ${asset.location}` : ""}`}>
-        <LinkButton href={`/capture?asset=${asset.id}`}>New inspection</LinkButton>
+        <LinkButton href={`/capture?asset=${asset.id}`} variant="secondary">Inspect this asset</LinkButton>
       </PageHead>
 
       <Panel grain className="p-5 md:p-6">
