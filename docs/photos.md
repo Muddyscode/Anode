@@ -1,6 +1,6 @@
 # Photos
 
-Real photographs supplied by Michael (6 December 2026) for the public pages:
+Real photographs supplied by the project owner (6 December 2026) for the public pages, served from `public/photos/`:
 
 | File | Subject | Used on |
 |---|---|---|
