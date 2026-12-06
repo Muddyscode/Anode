@@ -59,7 +59,12 @@ export function CommandMenuProvider({ children }: { children: ReactNode }) {
       }
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    // Marks the page once the shortcuts are live, so tests (and anything else) can tell.
+    document.documentElement.dataset.commands = "ready";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      delete document.documentElement.dataset.commands;
+    };
   }, [open, close]);
 
   const results = useMemo(() => {

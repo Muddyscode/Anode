@@ -104,6 +104,7 @@ test("sample data to a signed, verifiable PDF, then void and reissue", async ({ 
   await expect(page.getByText("S4 Critical")).toBeVisible();
 
   // The command menu finds the asset by name.
+  await expect(page.locator("html")).toHaveAttribute("data-commands", "ready");
   await page.keyboard.press("Control+k");
   await page.getByRole("combobox", { name: "Search actions, pages and assets" }).fill("T-04");
   await expect(page.getByRole("option", { name: /Tank T-04 \(sample\)/ })).toBeVisible();

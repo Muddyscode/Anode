@@ -7,6 +7,7 @@ test.use({ reducedMotion: "reduce" });
 test("the command menu opens from the keyboard and the search widget, and runs a command", async ({ page }) => {
   await page.goto("/");
   const dialog = page.getByRole("dialog", { name: "Command menu" });
+  await expect(page.locator("html")).toHaveAttribute("data-commands", "ready");
   await page.keyboard.press("Control+k");
   await expect(dialog).toBeVisible();
   const box = page.getByRole("combobox", { name: "Search actions, pages and assets" });
