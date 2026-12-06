@@ -27,9 +27,14 @@ export default function Inspections() {
             <div className="flex flex-wrap items-center gap-3">
               <SeverityTag severity={finalSeverity(i)} />
               <span className="font-mono text-readout text-muted">Ri {i.grade.gradeValue}</span>
+              <span className="sm:hidden">
+                <StatusTag attention={open.includes(i)}>{STATUS_LABEL[st]}</StatusTag>
+              </span>
             </div>
           </div>
-          <StatusTag attention={open.includes(i)}>{STATUS_LABEL[st]}</StatusTag>
+          <span className="hidden shrink-0 sm:inline-flex">
+            <StatusTag attention={open.includes(i)}>{STATUS_LABEL[st]}</StatusTag>
+          </span>
         </Link>
       </li>
     );

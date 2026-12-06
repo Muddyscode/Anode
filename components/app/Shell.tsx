@@ -56,7 +56,7 @@ export function Shell({
           onNewInspection={() => router.push("/capture")}
           onAccount={() => router.push("/settings")}
           search={<SearchTrigger />}
-          menu={<ToolsMenu />}
+          menu={<ToolsMenu compact />}
           action={<WinLink href="/capture" label="New inspection" win="Grade one now" size="sm" />}
         />
       </div>

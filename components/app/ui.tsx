@@ -132,7 +132,7 @@ export function SeverityTag({ severity }: { severity: Severity }) {
 export function StatusTag({ children, attention = false }: { children: ReactNode; attention?: boolean }) {
   return (
     <span
-      className={`inline-flex h-6 items-center rounded-sm border px-2 font-mono text-label uppercase ${
+      className={`inline-flex h-6 shrink-0 items-center rounded-sm border px-2 font-mono text-label whitespace-nowrap uppercase ${
         attention ? "border-line-strong text-ink" : "border-line text-muted"
       }`}
     >
