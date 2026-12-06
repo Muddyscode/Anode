@@ -81,10 +81,11 @@ export function AppHeader({ breadcrumb, saveStatus, initials, current, homeHref 
             key={item.key}
             href={item.href}
             aria-current={current === item.key ? "page" : undefined}
-            className={`flex h-10 items-center gap-2 rounded-md px-3 text-body font-medium no-underline transition-colors hover:bg-panel hover:text-ink ${current === item.key ? "bg-panel text-ink" : "text-muted"}`}
+            title={item.label}
+            className={`flex h-10 shrink-0 items-center gap-2 rounded-md px-3 text-body font-medium no-underline transition-colors hover:bg-panel hover:text-ink ${current === item.key ? "bg-panel text-ink" : "text-muted"}`}
           >
             <Icon name={item.icon} size={18} />
-            {item.label}
+            <span className="sr-only @6xl:not-sr-only">{item.label}</span>
           </a>
         ))}
         {menu}
@@ -93,7 +94,7 @@ export function AppHeader({ breadcrumb, saveStatus, initials, current, homeHref 
       {search}
       <span className="hidden @3xl:inline-flex">{action ?? <Button onClick={onNewInspection}>New inspection</Button>}</span>
 
-      <span key={saveStatus} className="ds-flash shrink-0 font-mono text-[11px] tracking-[0.08em] text-muted" role="status">
+      <span key={saveStatus} className="ds-flash shrink-0 font-mono @3xl:@max-5xl:sr-only text-[11px] tracking-[0.08em] text-muted" role="status">
         {saveStatus}
       </span>
       <AccountPlate initials={initials} onAccount={onAccount} />

@@ -55,7 +55,7 @@ function Stage({ step, photo }: { step: number; photo: LoopPhoto }) {
         </ul>
       )}
       {(step === 2 || step === 3) && (
-        <svg viewBox={`0 0 ${photo.widthPx} ${photo.heightPx}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" className={`absolute inset-0 size-full ${step === 2 ? "ds-scan-reveal ds-loop-scan" : ""}`}>
+        <svg viewBox={`0 0 ${photo.widthPx} ${photo.heightPx}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" className={`absolute top-[-2%] left-[-2%] h-[104%] w-[104%] ${step === 2 ? "ds-scan-reveal ds-loop-scan" : ""}`}>
           <path d={path(photo.outline.coordinates)} fill="var(--cobalt)" fillOpacity={0.16} stroke="var(--photo-mark)" strokeWidth={2.5} vectorEffect="non-scaling-stroke" />
         </svg>
       )}
@@ -207,7 +207,7 @@ export function WorkflowLoop({ photo }: { photo: LoopPhoto }) {
         className="relative order-1 aspect-[4/3] overflow-hidden rounded-md bg-panel lg:order-2 lg:aspect-[3/2] lg:self-start"
       >
         {/* eslint-disable-next-line @next/next/no-img-element -- one fixed photo under the overlays */}
-        <img src={photo.src} alt={photo.alt} loading="lazy" className={`absolute inset-0 size-full object-cover transition-[filter,transform] duration-700 ${step === 0 ? "scale-[1.04] saturate-[0.85]" : "scale-100"}`} />
+        <img src={photo.src} alt={photo.alt} loading="lazy" className={`absolute top-[-2%] left-[-2%] h-[104%] w-[104%] max-w-none object-cover transition-[filter,transform] duration-700 ${step === 0 ? "scale-[1.04] saturate-[0.85]" : "scale-100"}`} />
         {["top-3 left-3 border-t-2 border-l-2", "top-3 right-3 border-t-2 border-r-2", "bottom-3 left-3 border-b-2 border-l-2", "right-3 bottom-3 border-r-2 border-b-2"].map((c) => (
           <span key={c} aria-hidden="true" className={`absolute size-6 border-photo-mark transition-opacity duration-500 ${c} ${step <= 1 ? "opacity-100" : "opacity-0"}`} />
         ))}

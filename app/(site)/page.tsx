@@ -58,7 +58,7 @@ export default function Landing() {
       <main>
         {/* 1. What it is, and the one thing to do. */}
         <HeroStage photo={{ ...PAINT_LOSS, alt: PAINT_LOSS_ALT }}>
-          <h1 className="ds-rise m-0 max-w-[620px] text-display text-ink md:text-hero" style={{ ["--i" as string]: 0 }}>
+          <h1 className="ds-rise m-0 max-w-[620px] text-display text-ink md:text-hero lg:text-[clamp(52px,5.1vw,72px)] lg:leading-[1]" style={{ ["--i" as string]: 0 }}>
             Rust is a measurement, not a guess.
           </h1>
           <p className={`ds-rise m-0 max-w-[520px] ${LEAD} text-muted`} style={{ ["--i" as string]: 1 }}>

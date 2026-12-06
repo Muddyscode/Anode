@@ -66,11 +66,16 @@ export default function AssetPage() {
                             <Link href={`/inspections/${i.id}`} className="flex items-center gap-4 py-3 text-ink no-underline">
                               <Thumb photoId={i.photo.id} alt={`Photo of ${p.label}`} className="w-20 md:w-24" />
                               <div className="flex min-w-0 flex-1 flex-col gap-2 md:flex-row md:items-center md:gap-6">
-                                <span className="font-mono text-readout text-ink">Ri {i.grade.gradeValue} / {i.measurement.percentAreaRusted.toFixed(2)}%</span>
+                                <span className="font-mono text-readout whitespace-nowrap text-ink">Ri {i.grade.gradeValue} / {i.measurement.percentAreaRusted.toFixed(2)}%</span>
                                 <SeverityTag severity={finalSeverity(i)} />
-                                <span className="font-mono text-label text-muted uppercase md:ml-auto">{fmtDay(i.createdAt)}</span>
+                                <span className="font-mono text-label whitespace-nowrap text-muted uppercase md:ml-auto">{fmtDay(i.createdAt)}</span>
+                                <span className="sm:hidden">
+                                  <StatusTag attention={st === "needs_review" || st === "needs_acknowledgement"}>{STATUS_LABEL[st]}</StatusTag>
+                                </span>
                               </div>
-                              <StatusTag attention={st === "needs_review" || st === "needs_acknowledgement"}>{STATUS_LABEL[st]}</StatusTag>
+                              <span className="hidden shrink-0 sm:inline-flex">
+                                <StatusTag attention={st === "needs_review" || st === "needs_acknowledgement"}>{STATUS_LABEL[st]}</StatusTag>
+                              </span>
                             </Link>
                           </li>
                         );
