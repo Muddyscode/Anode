@@ -49,7 +49,7 @@ test("methods page shows the rules in force", async ({ page }) => {
 test("reduced motion shows final states with nothing hidden", async ({ page }) => {
   await page.goto("/");
   expect(await page.locator(".ds-needle").first().evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
-  expect(await page.locator(".ds-outline-draw").first().evaluate((el) => getComputedStyle(el).strokeDashoffset)).toMatch(/^0(px)?$/);
+  expect(await page.locator(".ds-hero-photo").evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
   for (const el of await page.locator(".ds-reveal").all()) {
     expect(await el.evaluate((n) => getComputedStyle(n).opacity)).toBe("1");
   }

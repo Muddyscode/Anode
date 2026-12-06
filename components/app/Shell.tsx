@@ -1,10 +1,14 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { AppHeader, BottomBar } from "@/components/ds";
 import { useStore } from "@/lib/store/StoreProvider";
 import { waitingForSignoff } from "@/lib/store/model";
+import { SearchTrigger, useCommandMenu } from "@/components/site/CommandMenu";
+import { ToolsMenu } from "@/components/site/NavMenus";
+import { WinLink } from "@/components/site/WinLink";
+import { ASSET_TYPE } from "@/lib/labels";
 
 export function initialsOf(name: string | undefined): string {
   const parts = (name ?? "").trim().split(/\s+/).filter(Boolean);
@@ -25,6 +29,21 @@ export function Shell({
   const pathname = usePathname();
   const { state, saveStatus, ready } = useStore();
   const bottom = current === "inspections" ? "assets" : current;
+  const { setExtra } = useCommandMenu();
+  useEffect(() => {
+    setExtra(
+      state.assets.map((a) => ({
+        id: `asset:${a.id}`,
+        label: a.name,
+        icon: "asset" as const,
+        kind: "asset" as const,
+        href: `/assets/${a.id}`,
+        hint: [ASSET_TYPE[a.assetType], a.location].filter(Boolean).join(" · "),
+        keywords: state.points.filter((p) => p.assetId === a.id).map((p) => p.label).join(" "),
+      })),
+    );
+    return () => setExtra([]);
+  }, [state.assets, state.points, setExtra]);
   return (
     <div className="flex min-h-dvh flex-col bg-ground">
       <div className="sticky top-0 z-20">
@@ -36,7 +55,9 @@ export function Shell({
           homeHref="/assets"
           onNewInspection={() => router.push("/capture")}
           onAccount={() => router.push("/settings")}
-          onSearch={(q) => router.push(q ? `/assets?q=${encodeURIComponent(q)}` : "/assets")}
+          search={<SearchTrigger />}
+          menu={<ToolsMenu />}
+          action={<WinLink href="/capture" label="New inspection" win="Grade one now" size="sm" />}
         />
       </div>
       <main className="mx-auto flex w-full max-w-[1120px] flex-1 flex-col gap-8 px-4 pt-6 pb-32 md:px-12 md:pt-10 md:pb-16">

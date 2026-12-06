@@ -42,6 +42,10 @@ Light and dark follow the device (`prefers-color-scheme`). Setting `data-theme="
 | Gauge needle sweeps, overshoots once, settles | `ds-needle` | `dur-needle` |
 | Severity marker slides in | `ds-marker-in` | `dur-marker` |
 | Button press nudge (80ms, from the Button guidelines) | `ds-press` | |
+| Call-to-action label rolls to the win | `ds-win` | 420ms |
+| Command menu and menus open | `ds-dialog`, `ds-pop`, `ds-sheet` | 200 to 320ms |
+| Workflow loop timer, chips, signature, stamp | `ds-timer`, `ds-chip-in`, `ds-sign`, `ds-stamp` | 3.8s per step |
+| Accordion marker turns, body rises | `ds-acc` | 300ms |
 
 ## Changes from the source design system
 
@@ -54,9 +58,22 @@ All approved by Michael on 19 Nov 2026 (D11), and applied to the source design s
 
 ## Built from guidelines without a preview
 
-The desktop `AppHeader` (wordmark, section links, search field, `New inspection`) has guidelines but no
-preview in the source. It uses only the system's tokens and components; its search field uses
-`line-strong` for the border, as the token's usage note says for inputs.
+The desktop `AppHeader` (wordmark, section links, search, `New inspection`) has guidelines but no
+preview in the source. It uses only the system's tokens and components.
+
+## Navigation and interaction (D20)
+
+Added at Michael's request, from the system's tokens only. Cobalt stays on actions.
+
+| Piece | Where | What it does |
+|---|---|---|
+| `Icon` | `components/site/Icon.tsx` | One stroke set (24 grid, 1.8 stroke) for every nav item and command |
+| Navigation data | `lib/nav.ts` | The work in order of operations (Capture, Assets, Inspections, Reports); tools folded into labelled groups (Calculators, Reference); the command list and its ranking, unit-tested |
+| `ToolsMenu`, `MobileMenu` | `components/site/NavMenus.tsx` | One "Tools" disclosure on desktop; one sheet on phones with every group labelled |
+| `SearchTrigger`, `CommandMenuProvider` | `components/site/CommandMenu.tsx` | A small search widget with its shortcut (⌘K or Ctrl K, also `/`) opens a modal command menu: actions, pages, tools, the device's assets, then a search fallback. Native `<dialog>`, combobox over a grouped listbox |
+| `WinLink` | `components/site/WinLink.tsx` | The primary call to action. On hover or keyboard focus its label rolls up to the win ("One photo to a grade") and the arrow becomes a tick; the accessible name never changes |
+| `Accordion` | `components/site/Accordion.tsx` | Native `<details>` for secondary content: escalation rules, FAQ, methods tables, an inspection's answers and audit trail |
+| `WorkflowLoop` | `components/landing/WorkflowLoop.tsx` | The six steps of an inspection played in a loop on one real photo. Tabs; the bar under the active tab is the timer; pauses on its button or keyboard focus, waits until on screen, does not autoplay under reduced motion |
 
 ## Running it
 
