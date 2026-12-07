@@ -155,4 +155,4 @@ qualified inspector. Not legal advice; terms will be reviewed before any paid us
 
 ---
 
-Built by Michael Obarijima, metallurgical and materials engineer.
+Built by Amejima Michael, metallurgical and materials engineer.
